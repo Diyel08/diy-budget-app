@@ -1,5 +1,5 @@
 /* Offline support: keeps a copy of the app on the phone. Exchange-rate requests always go to the internet. */
-const CACHE='budget-v77';
+const CACHE='budget-v79';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-32.png','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 /* one missing file (say, an icon not uploaded yet) must not stop the app from installing */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>null)))).then(()=>self.skipWaiting()))});

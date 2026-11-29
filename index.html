@@ -1286,6 +1286,65 @@ html[data-theme=light] #sumStay.neg{color:#c4312b}
   #dkAct .ws-t .n{max-width:none}
 }
 @media(min-width:1100px) and (max-width:1499px){#dkAct .ws-t th:nth-child(4),#dkAct .ws-t td:nth-child(4){display:none}}
+/* command palette */
+#cmdK{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+.ck-box{width:min(640px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.ck-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ck-in svg{width:20px;height:20px;color:var(--sub);flex:none}
+.ck-in input{flex:1;background:none;border:0;outline:0;font:500 17px var(--sf);color:var(--ink);min-width:0}
+.ck-in input::placeholder{color:var(--sub)}
+.ck-list{max-height:min(420px,56vh);overflow:auto;padding:6px}
+.ck-g{font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;padding:10px 10px 4px}
+.ck-i{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:10px 12px;border-radius:10px;font:500 15px var(--sf);color:var(--ink)}
+.ck-i.on,.ck-i:hover{background:var(--card2)}.ck-i.on{box-shadow:inset 3px 0 0 var(--blue)}
+.ck-none{padding:18px;color:var(--sub);text-align:center}
+.ck-foot{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3px 6px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--sub);margin:0 2px}
+.ws-k kbd{margin-left:6px}
+@media(max-width:899px){.ck-foot{display:none}#cmdK{padding-top:8vh}}
+#ckQ:focus-visible{outline:none!important}
+
+/* ===== Desktop, Misty-style: icon rail, ambient glow, big hero ===== */
+@media(min-width:1100px){
+  :root{--side:84px}
+  body{background:radial-gradient(900px 520px at 18% -8%,rgba(0,102,204,.28),transparent 70%) fixed,radial-gradient(700px 500px at 100% 110%,rgba(0,102,204,.14),transparent 70%) fixed,var(--bg)!important}
+  html[data-theme=light] body{background:radial-gradient(900px 520px at 18% -8%,rgba(0,102,204,.12),transparent 70%),radial-gradient(700px 500px at 100% 110%,rgba(0,102,204,.07),transparent 70%) fixed,var(--bg)!important}
+  /* icon rail */
+  .tabbar{width:var(--side)!important;padding:18px 0!important;align-items:center!important;gap:8px!important;border-radius:24px!important}
+  .tabbar .tb-brand{padding:0 0 18px!important;margin:0 0 6px!important;justify-content:center!important;width:100%;border-bottom:1px solid var(--line)}
+  .tabbar .tb-brand>:not(.av){display:none!important}
+  .tabbar button[data-tab]{width:52px!important;height:52px!important;padding:0!important;justify-content:center!important;border-radius:16px!important;position:relative;font-size:0!important;gap:0!important}
+  .tabbar button[data-tab]>:not(svg){display:none!important}
+  .tabbar button[data-tab]::after{display:none!important}
+  .tabbar button[data-tab] svg{width:22px!important;height:22px!important;margin:0!important}
+  .tabbar button[data-tab].on{background:var(--blue)!important;color:#fff!important;box-shadow:0 8px 22px rgba(0,102,204,.45)}
+  .tabbar button[data-tab].on::before{display:none!important}
+  .tabbar button[data-tab].on svg{color:#fff!important}
+  .tabbar button[data-tab=settings]{margin-top:auto!important}
+  .tabbar .tb-foot{display:none!important}
+  /* hover label for the rail */
+  .tabbar button[data-tab]:hover::after{display:block!important;content:attr(aria-label);position:absolute;left:62px;top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:8px;background:var(--card2);color:var(--ink);font:600 13px var(--sf);white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:5}
+  .needbk [data-tab=settings]::before{top:6px!important;right:6px!important}
+  /* top bar + hero */
+  .ws-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .ws-stat small{display:block;font-size:12px;color:var(--sub)}.ws-stat b{font-size:15px;font-weight:650}
+  .ws-me{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .ws-me:hover{background:var(--card2)}
+  .wm-t{text-align:right}.wm-t b{display:block;font-size:14px;font-weight:650}.wm-t small{display:block;font-size:12px;color:var(--sub)}
+  .ws-me .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blue);overflow:hidden;flex:none}
+  .ws-me .av svg{width:62%;height:62%}
+  .ws-h{align-items:flex-end!important;padding:22px 0 8px!important}
+  .ws-kick{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-l);display:flex;align-items:center;gap:8px}
+  .ws-kick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-l)}
+  .ws-hero h1{font-size:clamp(48px,4.6vw,76px)!important;font-weight:800!important;letter-spacing:-2.2px!important;line-height:1.02;margin:8px 0 6px}
+  .ws-hero h1 .dec{font-size:.45em}
+  .ws-hero small{font-size:14px;color:var(--sub)}
+  .ws-act .ws-btn{height:44px;padding:0 20px}
+  .ws-act .ws-btn:not(.ghost){box-shadow:0 10px 26px rgba(0,102,204,.45)}
+  #dkBal{display:none}
+  .ws-kpi{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .ws-c,.dk-c{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+}
 
 </style>
 </head>
@@ -2788,7 +2847,7 @@ let dkMoved=null;
 function dkMount(){const sec=document.querySelector('[data-pg=home]');if(!sec)return;
   if(DK.matches&&!dkMoved){
     const g=document.createElement('div');g.className='ws';g.id='dkGrid';
-    g.innerHTML=`<header class="ws-h"><div><h1 id="wsTitle">Home</h1><small id="wsSub"></small></div><div class="ws-act"><button type="button" class="ws-btn ghost" id="wsEye"></button><button type="button" class="ws-btn" id="wsAdd">+ Add new</button></div></header>
+    g.innerHTML=`<header class="ws-top"><div class="ws-stat" id="wsStat"></div><button type="button" class="ws-me" id="wsMe"></button></header><header class="ws-h"><div class="ws-hero"><p class="ws-kick" id="wsTitle">Home</p><h1 id="wsBig"></h1><small id="wsSub"></small></div><div class="ws-act"><button type="button" class="ws-btn ghost ws-k" id="wsK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search<kbd>Ctrl K</kbd></button><button type="button" class="ws-btn ghost" id="wsEye"></button><button type="button" class="ws-btn" id="wsAdd">+ Add new</button></div></header>
       <div class="ws-kpi"><div class="ws-c kpi" id="dkBal"></div><div class="ws-c kpi" id="dkInc"></div><div class="ws-c kpi" id="dkStay"></div><div class="ws-c kpi" id="dkDebt"></div></div>
       <div class="ws-main"><section class="ws-c" id="dkAct"></section><aside class="ws-side"><div id="dkNext"></div><section class="ws-c" id="dkUp"></section><section class="ws-c" id="dkGoal"></section></aside></div>
       <div class="ws-row"><section class="ws-c" id="dkAcc"></section><section class="ws-c ws-donut" id="dkDonut"><div class="dk-h" id="dkDonutH"><h3>Your pay</h3></div></section><section class="ws-c" id="dkChart"></section></div>`;
@@ -2796,16 +2855,20 @@ function dkMount(){const sec=document.querySelector('[data-pg=home]');if(!sec)re
     const mv=[[$('setupCard'),'dkNext'],[$('pdCard'),'dkNext'],[sec.querySelector('.home-r .sec-h'),'dkUp'],[$('upList'),'dkUp'],[sec.querySelector('.ring-wrap'),'dkDonut'],[$('legend'),'dkDonut'],[$('segInfo'),'dkDonut'],[$('range'),'dkDonutH']];
     dkMoved=mv.filter(([el])=>el).map(([el,to])=>{const r={el,parent:el.parentNode,next:el.nextSibling};$(to).appendChild(el);return r});
     sec.classList.add('dk-on');
-    $('wsAdd').addEventListener('click',()=>openSheet('addSheet'));$('wsEye').addEventListener('click',()=>toggleHide())}
+    $('wsAdd').addEventListener('click',()=>openSheet('addSheet'));$('wsK').addEventListener('click',()=>cpOpen());$('wsMe').addEventListener('click',()=>{const b=$('meBtn2');b&&b.click()});$('wsEye').addEventListener('click',()=>toggleHide())}
   else if(!DK.matches&&dkMoved){dkMoved.slice().reverse().forEach(r=>r.parent.insertBefore(r.el,r.next));dkMoved=null;const g=$('dkGrid');if(g)g.remove();sec.classList.remove('dk-on')}}
 try{DK.addEventListener('change',()=>{dkMount();render()})}catch(_){DK.addListener&&DK.addListener(()=>{dkMount();render()})}
 function lastPaydays(n){const today=iso(new Date());return sortedLog().filter(p=>String(p.date)<=today||p.date===curPd()).slice(0,n)}
 function renderDk(){if(!dkMoved)return;const H=hidden,hp=v=>H?'••••••':v;
   const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',fn=firstName();
   $('wsTitle').textContent=greet+(fn?', '+fn:'');
-  const cp=curPd(),cd=T.parse(cp);$('wsSub').textContent=dLong(new Date())+' · next payday '+(cd?dShort(cd):'—');
+  const cp=curPd(),cd=T.parse(cp);$('wsSub').textContent='Total balance across '+s.bank.length+' account'+(s.bank.length===1?'':'s')+' · '+dLong(new Date());
   $('wsEye').innerHTML=(H?ICONS.eye||'':ICONS.eyeoff||'')+(H?' Show amounts':' Hide amounts');
   const tot=s.bank.reduce((x,a)=>x+bankPHP(a),0);
+  $('wsBig').innerHTML=hp(pesoDk(tot));
+  $('wsStat').innerHTML=`<small>Next payday</small><b>${cd?dLong(cd):'—'}</b>`;
+  const av=($('meBtn2')||{}).querySelector?$('meBtn2').querySelector('.av'):null;
+  $('wsMe').innerHTML=`<span class="wm-t"><b>${escapeHTML(meName()||'Add your name')}</b><small>${s.bank.length} account${s.bank.length===1?'':'s'} · ${s.log.length} payday${s.log.length===1?'':'s'}</small></span>${av?av.outerHTML:''}`;
   $('dkBal').innerHTML=`<small>Total balance</small><b>${hp(pesoDk(tot))}</b><em>${s.bank.length?s.bank.length+' account'+(s.bank.length>1?'s':''):'<button type="button" class="lnk" data-go="wallet">Add your accounts</button>'}</em>`;
   const L=lastPaydays(2),p=L[0],q=L[1],a=p?lTot(p):{inc:num(s.net),out:0,by:{}},b=q?lTot(q):null;
   $('dkInc').innerHTML=`<small>This payday</small><b>${hp(pesoDk(a.inc))}</b><em>${p?'Out '+(H?'••••':peso(Math.round(a.out)))+' · '+dShort(T.parse(p.date)):'Your net pay'}${b?' '+chg(a.inc,b.inc):''}</em>`;
@@ -3022,6 +3085,44 @@ document.addEventListener('click',e=>{if(e.target.closest('#suHide')){persist('d
   const su=e.target.closest('[data-su=pay]');if(su)setTimeout(()=>{const x=$('payType');x&&x.scrollIntoView({block:'center'})},80)});
 /* desktop empty states: a short guide instead of a big blank card */
 function emptyGuide(title,steps,btn,go){return `<div class="eg"><b>${title}</b><ol>${steps.map(s2=>`<li>${s2}</li>`).join('')}</ol>${btn?`<button type="button" class="btn sm" data-go="${go}">${btn}</button>`:''}</div>`}
+/* ========== COMMAND PALETTE (Ctrl/⌘+K or /) + keyboard shortcuts ========== */
+let cp=null;
+const typing=()=>{const a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)};
+function cpItems(){const L=[],go=(g,l,k,f)=>L.push({g,l,k:k||'',f});
+  [['Home','home',()=>show('home'),'1'],['Payday checklist','check',()=>{show('payday');pyPane('check')},'2'],['Payday plan','plan',()=>{show('payday');pyPane('plan')}],['Payday history','hist',()=>{show('payday');pyPane('hist')}],['Money','wallet',()=>show('wallet'),'3'],['Debts','bills',()=>show('bills'),'4'],['Settings','settings',()=>show('settings'),'5']].forEach(([l,,f,k])=>go('Go to',l,k,f));
+  [['Add account','acct'],['Add bill','bill'],['Add debt','debt'],['Add savings goal','goal'],['Add payment tracker','tracker'],['Log a payday','payday']].forEach(([l,k])=>go('Create',l,'',()=>{const b=document.querySelector(`[data-add="${k}"]`);b&&b.click()}));
+  go('Do',hidden?'Show amounts':'Hide amounts','H',()=>toggleHide());
+  go('Do','Export backup','',()=>{show('settings');$('bdExport').click()});
+  go('Do','Switch light / dark','',()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';const b=document.querySelector(`[data-th="${n}"]`);b&&b.click()});
+  s.bank.forEach((a,i)=>go('Account',a.n||'Account','',()=>{show('wallet');editAcct(i,false)}));
+  s.accts.forEach((g,i)=>go('Goal',g.n||'Goal','',()=>{show('wallet');editGoal(i,false)}));
+  s.loans.forEach((l,i)=>go('Debt',l.n||'Debt','',()=>{show('bills');editDebt(i,false)}));
+  s.bills.forEach((b,i)=>go('Bill',b.n||'Bill','',()=>{show('payday');pyPane('plan');editBill(i,false)}));
+  (ts.trackers||[]).forEach(k=>go('Tracker',k.name||'Tracker','',()=>{show('bills');setTimeout(()=>{const r=document.querySelector(`[data-tid="${k.id}"]`);r&&r.click()},60)}));
+  sortedLog().forEach(p=>go('Payday',dLong(T.parse(p.date)),'',()=>{show('payday');pyPane('hist');lDetail(p.id)}));
+  return L}
+function cpOpen(){if(cp)return;cmHide&&cmHide();closeSheet&&openSh&&closeSheet();
+  cp=document.createElement('div');cp.id='cmdK';cp.innerHTML=`<div class="ck-box" role="dialog" aria-label="Search and commands"><div class="ck-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ckQ" type="text" placeholder="Search accounts, goals, debts, or type a command" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div><div class="ck-list" id="ckL" role="listbox"></div><div class="ck-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>1</kbd>–<kbd>5</kbd> pages</span><span><kbd>N</kbd> add new</span><span><kbd>H</kbd> hide amounts</span></div></div>`;
+  document.body.appendChild(cp);cp.addEventListener('mousedown',e=>{if(e.target===cp)cpClose()});
+  const all=cpItems();let sel=0,cur=[];
+  const draw=()=>{const q=$('ckQ').value.trim().toLowerCase();cur=q?all.filter(x=>(x.l+' '+x.g).toLowerCase().includes(q)):all.filter(x=>['Go to','Create','Do'].includes(x.g));sel=Math.min(sel,Math.max(cur.length-1,0));
+    let lg='';$('ckL').innerHTML=cur.length?cur.map((x,i)=>{const h=x.g!==lg?`<p class="ck-g">${x.g}</p>`:'';lg=x.g;return h+`<button type="button" role="option" class="ck-i${i===sel?' on':''}" data-ci="${i}"><span>${escapeHTML(x.l)}</span>${x.k?`<kbd>${x.k}</kbd>`:''}</button>`}).join(''):'<p class="ck-none">Nothing matches.</p>';
+    const on=$('ckL').querySelector('.on');on&&on.scrollIntoView({block:'nearest'})};
+  const run=i=>{const x=cur[i];if(!x)return;cpClose();setTimeout(()=>x.f(),0)};
+  $('ckQ').addEventListener('input',()=>{sel=0;draw()});
+  $('ckQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,cur.length-1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);draw()}else if(e.key==='Enter'){e.preventDefault();run(sel)}else if(e.key==='Escape'){e.preventDefault();cpClose()}});
+  $('ckL').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)run(+b.dataset.ci)});
+  draw();$('ckQ').focus()}
+function cpClose(){if(cp){cp.remove();cp=null}}
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cp?cpClose():cpOpen();return}
+  if(cp||typing()||openSh||e.ctrlKey||e.metaKey||e.altKey)return;if(document.querySelector('#cfm.on'))return;
+  const k=e.key;
+  if(k==='/'){e.preventDefault();cpOpen()}
+  else if(k>='1'&&k<='5'){show(['home','payday','wallet','bills','settings'][+k-1]);if(k==='2')pyPane('check')}
+  else if(k==='n'||k==='N'){e.preventDefault();openSheet('addSheet')}
+  else if(k==='h'||k==='H'){toggleHide();toast(hidden?'Amounts hidden':'Amounts shown')}
+  else if(k==='?'){cpOpen()}});
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
