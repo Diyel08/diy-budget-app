@@ -1378,14 +1378,50 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3p
   html[data-theme=light] .sheet{background:rgba(29,29,31,.35)!important}
 }
 /* ===== Big, sharp monitors (e.g. 24" 2560×1440 at 100%): scale the whole app up so text is comfortable ===== */
-@media(min-width:1900px){.app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:1.12}}
-@media(min-width:2300px){.app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:1.3}}
-@media(min-width:3000px){.app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:1.6}}
 .tabbar button[data-tab] svg{fill:currentColor;stroke:none}
 /* zoomed desktop: the page is exactly one screen tall unless the content needs more */
 @media(min-width:1100px){.app{min-height:0!important}}
 @media(max-width:899px){.app{padding-bottom:calc(var(--tab-h) + var(--sb) + 18px)!important}}
 @media(min-width:1100px){.app{padding-bottom:24px!important}.pg[data-pg=settings] .set .foot{display:none!important}}
+/* desktop: denser checklist + settings so they fit one screen */
+@media(min-width:1100px){
+  #ckBody .ckr{min-height:46px;padding:5px 14px}
+  #ckBody .ckr small{margin-top:0}
+  #ckBody .ck-side .ck-done{margin:0;padding:16px 18px}
+  .pg[data-pg=settings] .set{gap:12px!important}
+  .pg[data-pg=settings] .it{min-height:0;padding-top:9px;padding-bottom:9px}
+  #aboutCard .dr{padding:9px 0}
+  .pg[data-pg=settings] .list-t{margin-bottom:6px}
+}
+@media(min-width:1100px){
+  #ckBody .ck-done{display:flex!important;align-items:center;gap:14px;text-align:left!important;padding:12px 16px!important;margin-top:10px}
+  #ckBody .ck-done>*{margin:0!important}
+  #ckBody .ck-done b{font-size:15px}
+  #ckBody .ck-done .btn,#ckBody .ck-done button{margin-left:auto!important;width:auto!important;flex:none}
+}
+@media(min-width:1100px){
+  .pg[data-pg=settings] .set{grid-template-rows:auto auto auto!important}
+  .s-data{grid-column:1!important;grid-row:1!important}.s-prof{grid-column:1!important;grid-row:2!important}
+  .s-pay{grid-column:2!important;grid-row:1!important}.s-about{grid-column:2!important;grid-row:2!important}
+  .s-disp{grid-column:3!important;grid-row:1!important}.s-back{grid-column:3!important;grid-row:2!important}
+  .s-tips{grid-column:1/3!important;grid-row:3!important}
+  .s-tips .tips{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .s-back{grid-row:2/4!important}
+  .pg[data-pg=settings] .set{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .s-tips .tips{display:grid;grid-template-columns:1fr}
+  #ckBody .ck-done{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:12px 18px!important}
+  #ckBody .ck-done span{font-size:13px;color:var(--sub)}
+  #ckBody .ck-done .pill{margin:0!important}
+}
+@media(min-width:900px){#ckBody{grid-auto-rows:min-content;row-gap:0!important}#ckBody>.ck-left{grid-row:1/-1!important;align-self:start}}
+#ckBody>.ck-right{grid-column:2;min-width:0}@media(max-width:899px){#ckBody>.ck-right{display:contents}}@media(min-width:900px){#ckBody>.ck-left{grid-row:1!important}#ckBody>.ck-right>.cap:first-child,#ckBody>.ck-right>.note:first-child{margin-top:0}}
+/* ===== Desktop size + centering (works with browser zoom 25%–500%) ===== */
+@media(min-width:1100px){
+  .app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:var(--uz,1)}
+  /* content centered in the space right of the rail, never stuck to one side */
+  .scr{max-width:1600px!important;margin:0 auto!important;padding:0 32px!important}
+}
+#setSize .chips button{min-width:40px}
 
 </style>
 </head>
@@ -1568,6 +1604,7 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3p
       <button class="it" type="button" role="switch" id="setHide" aria-checked="false"><i class="ic" style="--c:#8e8e93" data-icon="eyeoff"></i><span><b>Hide balance</b><small>Mask the balance on Home</small></span><i class="tg" aria-hidden="true"></i></button>
       <button class="it" type="button" role="switch" id="setSnd" aria-checked="true"><i class="ic" style="--c:#0066cc;color:#fff" data-icon="pie"></i><span><b>Glass sound</b><small>A soft "ting" when you tap the chart</small></span><i class="tg" aria-hidden="true"></i></button>
       <div class="it" id="setTheme"><i class="ic" style="--c:#0066cc;color:#fff" data-icon="pie"></i><span><b>Appearance</b><small>Auto follows your phone</small></span><div class="chips sm"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button><button type="button" data-th="auto">Auto</button></div></div>
+      <div class="it" id="setSize"><i class="ic" style="--c:#0066cc;color:#fff" data-icon="pie"></i><span><b>Size on this screen</b><small id="sizeNote">Auto picks a size for your monitor</small></span><div class="chips sm"><button type="button" data-sz="auto">Auto</button><button type="button" data-sz="1">S</button><button type="button" data-sz="1.12">M</button><button type="button" data-sz="1.25">L</button><button type="button" data-sz="1.4">XL</button></div></div>
       <div class="it" id="setChart"><i class="ic" style="--c:#0066cc;color:#fff" data-icon="pie"></i><span><b>Chart style</b><small>How the donut on Home looks</small></span><div class="chips sm"><button type="button" data-cs="glass">Glass</button><button type="button" data-cs="solid">Solid</button></div></div>
     </div>
     </div>
@@ -3171,6 +3208,17 @@ async function clearCache(){try{if(navigator.serviceWorker){const rs=await navig
   if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('budget-')).map(k=>caches.delete(k)))}}catch(e){console.error(e)}
   toast('Cache cleared · loading the newest version');setTimeout(()=>location.reload(),700)}
 document.addEventListener('click',e=>{if(e.target.closest('#bdCache'))ask('Clear cache and update?','Loads the newest version of the app. Your accounts, plan and history stay.','Clear cache').then(ok=>{if(ok)clearCache()})});
+
+/* checklist: right-hand items live in one column wrapper so the two columns size independently */
+{const _rc=renderCheck;renderCheck=function(){_rc.apply(this,arguments);const box=$('ckBody');if(!box||box.querySelector(':scope>.ck-right'))return;const L=box.querySelector(':scope>.ck-left');if(!L)return;const w=document.createElement('div');w.className='ck-right';[...box.children].forEach(c=>{if(c!==L)w.appendChild(c)});box.appendChild(w)}}
+/* ========== APP SIZE on desktop ==========
+   Picked once per device from the monitor (not from the window), so browser zoom (Ctrl +/−, 25%–500%)
+   works the normal way instead of being undone. The person can override it in Settings. */
+function autoSize(){let a=store('dc_bud_sz_auto',null);if(a==null){const w=screen.width||innerWidth;a=w>=2300?1.25:w>=1900?1.12:1;persist('dc_bud_sz_auto',a)}return a}
+function applySize(){const pref=store('dc_bud_sz','auto'),v=pref==='auto'?autoSize():+pref||1;document.documentElement.style.setProperty('--uz',v);
+  document.querySelectorAll('[data-sz]').forEach(b=>b.classList.toggle('on',b.dataset.sz===String(pref)));const n=$('sizeNote');if(n)n.textContent=pref==='auto'?'Auto: '+({1:'S','1.12':'M','1.25':'L','1.4':'XL'}[v]||v)+' for this monitor · browser zoom still works':'Fixed for this device · browser zoom still works'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sz]');if(!b)return;persist('dc_bud_sz',b.dataset.sz);applySize()});
+applySize();
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
