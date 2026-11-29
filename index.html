@@ -1382,6 +1382,10 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3p
 @media(min-width:2300px){.app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:1.3}}
 @media(min-width:3000px){.app,.sheet,#cfm,#cmdK .ck-box,#ctxMenu{zoom:1.6}}
 .tabbar button[data-tab] svg{fill:currentColor;stroke:none}
+/* zoomed desktop: the page is exactly one screen tall unless the content needs more */
+@media(min-width:1100px){.app{min-height:0!important}}
+@media(max-width:899px){.app{padding-bottom:calc(var(--tab-h) + var(--sb) + 18px)!important}}
+@media(min-width:1100px){.app{padding-bottom:24px!important}.pg[data-pg=settings] .set .foot{display:none!important}}
 
 </style>
 </head>
