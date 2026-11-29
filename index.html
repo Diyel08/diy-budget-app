@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css?v=92">
+<link rel="stylesheet" href="style.css?v=93">
 </head>
 <body>
 <!-- ========== BOOT ========== -->
@@ -71,6 +71,7 @@
 </section>
 
 <section class="pg" data-pg="payday" aria-label="Payday">
+  <div class="stk">
   <header class="ph"><div><h1>Payday</h1><p id="pySub"></p></div>
     <div class="seg sm" id="pdSeg" role="tablist" aria-label="Which payday"><button type="button" data-v="15th">15th</button><button type="button" data-v="30th">30th</button></div>
   </header>
@@ -78,6 +79,7 @@
     <button type="button" role="tab" data-y="check" class="on" aria-selected="true">Checklist</button>
     <button type="button" role="tab" data-y="plan" aria-selected="false">Plan</button>
     <button type="button" role="tab" data-y="hist" aria-selected="false">History</button>
+  </div>
   </div>
   <div data-yp="check"><div id="ckBody"></div></div>
   <div data-yp="plan" hidden>
@@ -302,7 +304,7 @@
 </div>
 </div>
 
-<script src="script.js?v=92"></script>
+<script src="script.js?v=93"></script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

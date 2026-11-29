@@ -1,5 +1,5 @@
-/* Budget app logic · version 92. Upload together with index.html, style.css and sw.js. */
-window.APPV=92;
+/* Budget app logic · version 93. Upload together with index.html, style.css and sw.js. */
+window.APPV=93;
 /* appearance: light, dark, or follow the phone (auto) */
 const themePref=()=>{try{return localStorage.getItem('dc_bud_theme')||'auto'}catch(e){return 'auto'}};
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');
@@ -1528,6 +1528,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!openSh)return;const F
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('bdInstall');if(b)b.hidden=false});
 addEventListener('appinstalled',()=>{instEv=null;const b=$('bdInstall');if(b)b.hidden=true;toast('Installed · open Budget from your apps')});
 document.addEventListener('click',e=>{if(e.target.closest('#bdInstall')&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;$('bdInstall').hidden=true})}});
+/* phones: page headers stay at the top; after a little scrolling they shrink to a compact bar */
+{let tk=0;const upd=()=>{tk=0;document.body.classList.toggle('scrolled',scrollY>24)};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});upd()}
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});

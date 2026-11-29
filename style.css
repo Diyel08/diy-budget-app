@@ -1406,3 +1406,32 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3p
 .srch svg{width:18px;height:18px;color:var(--sub);flex:none}
 .srch input{flex:1;min-width:0;background:none;border:0;outline:0;font:500 15px var(--sf);color:var(--ink)}
 .srch:focus-within{border-color:var(--blue)}
+/* ===== Phones: sticky page headers (large title → compact bar on scroll, like iOS) ===== */
+@media(max-width:899px){
+  .pg>.ph,.pg>.stk{position:sticky;top:0;z-index:30;width:100vw;margin-left:calc(50% - 50vw);margin-right:0;
+    margin-top:calc(-1 * (env(safe-area-inset-top,0px) + 14px));padding:calc(env(safe-area-inset-top,0px) + 14px) max(18px,calc(50vw - 50% + 18px)) 10px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+    transition:padding .2s ease,box-shadow .2s ease}
+  .pg>.stk>.ph{margin:0 0 10px}
+  .pg>.stk>#pyTop{margin:0}
+  .pg>.ph{margin-bottom:12px}
+  .pg>.ph h1,.pg>.stk h1{transition:font-size .2s ease}
+  .pg>.ph p,.pg>.stk .ph p{transition:opacity .15s ease,max-height .2s ease;max-height:24px;overflow:hidden}
+  .scrolled .pg.on>.ph,.scrolled .pg.on>.stk{box-shadow:0 1px 0 var(--line);padding-bottom:8px}
+  .scrolled .pg.on>.ph h1,.scrolled .pg.on>.stk h1{font-size:22px}
+  .scrolled .pg.on>.ph p,.scrolled .pg.on>.stk .ph p{opacity:0;max-height:0}
+  .scrolled .pg.on>.stk>.ph{margin-bottom:8px}
+}
+@media(max-width:699px){
+  .pg[data-pg=home]>.home-l{display:contents}
+  .pg[data-pg=home] .hd{position:sticky;top:0;z-index:30;width:100vw;margin-left:calc(50% - 50vw);
+    margin-top:calc(-1 * (env(safe-area-inset-top,0px) + 14px));padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 10px;margin-bottom:6px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);transition:padding .2s ease}
+  .pg[data-pg=home] .hd h1{transition:font-size .2s ease}
+  .pg[data-pg=home] .hd small{transition:opacity .15s,max-height .2s;max-height:20px;overflow:hidden}
+  .scrolled .pg[data-pg=home] .hd{box-shadow:0 1px 0 var(--line);padding-bottom:8px}
+  .scrolled .pg[data-pg=home] .hd h1{font-size:15px;color:var(--sub);font-weight:600}
+  .scrolled .pg[data-pg=home] .hd small{opacity:0;max-height:0}
+}
+@media(max-width:899px){html,body{overflow-x:clip!important}body{overflow-y:visible!important}html{overflow-y:visible!important}}
+@media(max-width:899px){.pg>.ph{margin-bottom:8px!important}}
