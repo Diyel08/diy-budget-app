@@ -1705,14 +1705,17 @@ function pdDateFor(which){if(/^\d{4}-/.test(String(which)))return which;const c=
   if(ctxOf(c).first===want)return c;const n=paydaysFrom(new Date(),6).find(d=>ctxOf(iso(d)).first===want);return n?iso(n):c}
 const notYet=(b,payday)=>!!(b.from&&String(pdDateFor(payday))<String(b.from));
 function amountFor(b,payday){payday=payday||s.payday;if(notYet(b,payday))return 0;const a=num(b.a),d=num(s.days),c=ctxOf(payday);switch(b.w){case'Daily':return a*d;case'Every payday':return a;case'Split':return a/perMonth();case'15th only':return c.first?a:0;case'30th only':return c.last?a:0;default:return 0}}
+/* a bill that really moves money into savings (CIMB buckets, EF, reserve) counts as Savings, not a cost */
+const SAVERX=/\b(UP ?SAVE|G ?SAVE|SAVE|SAVINGS?|IPON|FUND|RESERVE|SINKING)\b/i;
+const isSave=b=>b&&(b.sv!=null?!!b.sv:SAVERX.test(String(b.n||'')));
 function calc(payday){
   payday=payday||s.payday;
-  const bills=s.bills.map(b=>amountFor(b,payday)),sub=bills.reduce((a,b)=>a+b,0);
+  const bills=s.bills.map(b=>amountFor(b,payday)),sub=bills.reduce((a,v,i)=>a+(isSave(s.bills[i])?0:v),0),bsv=bills.reduce((a,v,i)=>a+(isSave(s.bills[i])?v:0),0);
   const loans=s.loans.map(l=>debtLeft(l)!==0?amountFor(l,payday):0),loan=loans.reduce((a,b)=>a+b,0);
-  const left=num(s.net)-sub-loan,after=left-num(s.sched),extra=Math.max(after-num(s.cushion),0);
+  const sched=num(s.sched)+bsv,left=num(s.net)-sub-loan,after=left-sched,extra=Math.max(after-num(s.cushion),0);
   const parts=s.pct.map((p,i)=>hasSplit(i)?extra*num(p)/100:0);
-  const stay=num(s.net)-(parts.reduce((a,b)=>a+b,0)+num(s.sched))-sub-loan;
-  return {bills,sub,loan,loans,left,after,extra,parts,stay,sched:num(s.sched),net:num(s.net)};
+  const stay=num(s.net)-(parts.reduce((a,b)=>a+b,0)+sched)-sub-loan;
+  return {bills,sub,bsv,loan,loans,left,after,extra,parts,stay,sched,schedOwn:num(s.sched),net:num(s.net)};
 }
 function save(){persist(KEY,s)}
 /* payments left on a debt: -1 means no end date */
@@ -1916,9 +1919,9 @@ function glassTing(fill){if(!soundOn())return;try{AC=AC||new (window.AudioContex
 function segItems(k){const mult=range==='year'?12:1,cuts=range==='pay'?[s.payday]:monthCuts(),out={};
   const add=(n,v)=>{if(v>0)out[n]=(out[n]||0)+v*mult};
   cuts.forEach(w=>{const r=calc(w);
-    if(k==='bills')s.bills.forEach((b,i)=>add(b.n||'Bill',r.bills[i]));
+    if(k==='bills')s.bills.forEach((b,i)=>{if(!isSave(b))add(b.n||'Bill',r.bills[i])});
     if(k==='loan')s.loans.forEach((l,i)=>add(l.n||'Debt',r.loans[i]));
-    if(k==='save'){add('Scheduled savings',r.sched);[0,1].forEach(i=>add(splitName(i),r.parts[i]))}
+    if(k==='save'){add('Scheduled savings',r.schedOwn);s.bills.forEach((b,i)=>{if(isSave(b))add(b.n||'Savings',r.bills[i])});[0,1].forEach(i=>add(splitName(i),r.parts[i]))}
     if(k==='wants')add(splitName(2),r.parts[2]);
     if(k==='main')add('Stays in your pay account',Math.max(r.stay,0))});
   return Object.entries(out).sort((a,b)=>b[1]-a[1])}
@@ -1939,7 +1942,7 @@ $('pdSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-v]
 function fillInputs(){document.querySelectorAll('[data-yp=plan] [data-k]').forEach(el=>{if(document.activeElement!==el){const v=get(el.dataset.k);el.value=(v===0&&!el.dataset.k.startsWith('pct'))?'':v}})}
 function billRows(){
   const r=calc(s.payday);
-  $('bills').innerHTML=s.bills.map((b,i)=>`<button class="it" type="button" data-eb="${i}"><i class="dot" style="--c:var(--pink)"></i><span><b>${escapeHTML(b.n||'Untitled bill')}</b><small>${peso(b.a)} · ${escapeHTML(wLabel(b.w))}${b.from&&notYet(b,s.payday)?' · starts '+escapeHTML(fmtDay(b.from)):''}</small></span><span class="val">${peso(r.bills[i])}</span><i class="chev"></i></button>`).join('')
+  $('bills').innerHTML=s.bills.map((b,i)=>`<button class="it" type="button" data-eb="${i}"><i class="dot" style="--c:${isSave(b)?C.save:'var(--pink)'}"></i><span><b>${escapeHTML(b.n||'Untitled bill')}</b><small>${isSave(b)?'Savings · ':''}${peso(b.a)} · ${escapeHTML(wLabel(b.w))}${b.from&&notYet(b,s.payday)?' · starts '+escapeHTML(fmtDay(b.from)):''}</small></span><span class="val">${peso(r.bills[i])}</span><i class="chev"></i></button>`).join('')
     +'<button class="it add" type="button" id="addBill">+ Add bill</button>';
 }
 
@@ -1954,7 +1957,7 @@ function splitRows(){
 }
 function breakdown(r){
   const anyGoal=[0,1,2].some(i=>hasSplit(i));
-  return [['Net pay',r.net,null,''],['Bills',r.sub,C.bills,'− '],['Debts',r.loan,C.loan,'− '],['Left after bills and debts',r.left,null,'= '],['Scheduled savings',r.sched,C.save,'− '],
+  return [['Net pay',r.net,null,''],['Bills',r.sub,C.bills,'− '],['Debts',r.loan,C.loan,'− '],['Left after bills and debts',r.left,null,'= '],[r.bsv?'Savings (scheduled + savings bills)':'Scheduled savings',r.sched,C.save,'− '],
     [anyGoal?'Extra, split to your goals':'Extra (no goal linked yet, so it stays)',r.extra,null,'']].map(([l,v,c,op])=>`<div class="ln"><span>${c?`<i style="--c:${c}"></i>`:''}${l}</span><b>${op}${peso2(v)}</b></div>`).join('')
     +[0,1,2].map(i=>hasSplit(i)?`<div class="ln"><span><i style="--c:${C.acc[i]}"></i>→ ${escapeHTML(splitName(i))}</span><b>${peso2(r.parts[i])}</b></div>`:'').join('')
     +`<div class="ln big"><span>Stays in main account</span><b>${peso2(r.stay)}</b></div>`;
@@ -1965,7 +1968,7 @@ function renderPlan(){
   $('sumStay').textContent=peso2(r.stay);$('sumStay').classList.toggle('neg',r.stay<0);$('sumBills').textContent=peso(r.sub);$('sumLoan').textContent=peso(r.loan);$('sumSave').textContent=peso(r.sched+r.parts.reduce((a,b)=>a+b,0));
   $('bdInline').innerHTML=breakdown(r);$('bdLines').innerHTML=breakdown(r);
   setStatus($('resStatus'),r,true);
-  billRows();$('billsSum').textContent=peso2(r.sub);try{renderPlanDebts(r)}catch(e){console.error(e)}
+  billRows();$('billsSum').textContent=peso2(r.sub+r.bsv);try{renderPlanDebts(r)}catch(e){console.error(e)}
   debtRows(r);$('debtSum').textContent=peso2(r.loan);
   $('loanNote').textContent=s.loans.length?'Tap a debt to mark a payment. It stops being deducted once all payments are made.':'Add loans and coop deductions here so they come off each payday.';
   const sum=s.pct.reduce((a,b)=>a+num(b),0),bad=!!s.accts.length&&Math.abs(sum-100)>=1e-4;
@@ -2035,6 +2038,8 @@ function editBill(i,isNew){
     <label class="fld"><span>Amount</span><div class="in"><i>₱</i><input type="text" inputmode="decimal" autocomplete="off" min="0" step="0.01" data-eb-f="a" value="${b.a||''}" placeholder="0"></div></label>
     <p class="cap">When you pay it</p><div class="chips" id="whenChips">${WHEN.filter(w=>!(pay().t==='monthly'&&w==='30th only')).map(w=>`<button type="button" data-when="${w}" class="${w===b.w||(pay().t==='monthly'&&w==='15th only'&&b.w==='30th only')?'on':''}">${escapeHTML(wLabel(w))}</button>`).join('')}</div>
     <p class="note" id="whenHint"></p>
+    <p class="cap">What kind is it</p><div class="chips" id="bKind"><button type="button" data-bk="0" class="${isSave(b)?'':'on'}">Cost</button><button type="button" data-bk="1" class="${isSave(b)?'on':''}">Savings</button></div>
+    <p class="note">Savings = money you move into your own account (CIMB buckets, emergency fund, bills reserve). It shows as Savings, not Bills.</p>
     <label class="fld" style="margin-top:12px"><span>Starts on (optional)</span><div class="in"><input type="date" data-eb-f="from" value="${escapeHTML(b.from||'')}"></div></label>
     <p class="note">Leave empty if it already applies. Paydays before this date skip it.</p>
     <div class="calc"><span>${pay().t==='semi'?'This cutoff ('+cutName(s.payday)+')':'Each payday'}</span><b id="billNow"></b></div>
@@ -2429,9 +2434,9 @@ $('lBody').addEventListener('click',e=>{if(!lv)return;const p=lget(lv.id);if(!p)
   if(e.target.closest('#lAdd')){const last=p.items[p.items.length-1];p.items.push({t:last?last.t:'Savings',n:'',acct:'',a:0,note:''});lEntry(p.id,p.items.length-1,true);return}
   if(e.target.closest('#lFill')){const which=cutName(p.date),r=calc(p.date);
     if(!num(p.net))p.net=num(s.net);
-    s.bills.forEach((b,i)=>{if(r.bills[i]>0)p.items.push({t:'Living cost',n:b.n,acct:'',a:r2(r.bills[i]),note:''})});
+    s.bills.forEach((b,i)=>{if(r.bills[i]>0)p.items.push({t:isSave(b)?'Savings':'Living cost',n:b.n,acct:'',a:r2(r.bills[i]),note:''})});
     s.loans.forEach((l,i)=>{if(r.loans[i]>0)p.items.push({t:'Loan & Coop',n:l.n,acct:'',a:r2(r.loans[i]),note:''})});
-    if(r.sched>0)p.items.push({t:'Savings',n:'Scheduled savings',acct:'',a:r2(r.sched),note:''});
+    if(r.schedOwn>0)p.items.push({t:'Savings',n:'Scheduled savings',acct:'',a:r2(r.schedOwn),note:''});
     r.parts.forEach((v,i)=>{if(v>0)p.items.push({t:'Savings',n:splitName(i),acct:'',a:r2(v),note:''})});
     save();lDetail(p.id);toast(p.items.length?'Filled from your '+which+' plan':'Your plan has nothing for this cutoff yet');return}
   if(e.target.closest('#lDel')){ask('Delete this payday?','All its entries will be removed.').then(ok=>{if(!ok)return;s.log=s.log.filter(x=>x!==p);lv=null;save();closeSheet(true);render();toast('Payday deleted')});return}
@@ -2495,9 +2500,9 @@ function pdRec(create){const d=curPd();let p=s.log.find(x=>x.date===d);if(!p&&cr
 function ckPlan(){const d=T.parse(curPd()),which=pay().t==='semi'?cutName(ctxOf(curPd()).first&&paydaysInMonth(d.getFullYear(),d.getMonth()).length>1?'15th':'30th')+' cutoff':PAYT[pay().t]+' pay',r=calc(curPd()),L=[];
   const pr=payRef(),pdx=s.log.find(x=>x.date===curPd()),net=pdx?num(pdx.net):num(s.net);if(pr&&net>0)L.push({key:'pay',t:'Income',n:'Pay received',a:r2(net)});
   s.loans.forEach((l,i)=>{if(r.loans[i]>0)L.push({key:'l'+i,t:'Loan & Coop',n:l.n||'Debt',a:r2(r.loans[i]),dl:i})});
-  if(r.sched>0)L.push({key:'sv',t:'Savings',n:'Scheduled savings',a:r2(r.sched)});
+  if(r.schedOwn>0)L.push({key:'sv',t:'Savings',n:'Scheduled savings',a:r2(r.schedOwn)});
   r.parts.forEach((v,i)=>{if(v>0)L.push({key:'g'+i,t:'Savings',n:'Save to '+splitName(i),a:r2(v)})});
-  s.bills.forEach((b,i)=>{if(r.bills[i]>0)L.push({key:'b'+i,t:'Living cost',n:b.n||'Bill',a:r2(r.bills[i])})});
+  s.bills.forEach((b,i)=>{if(r.bills[i]>0)L.push({key:'b'+i,t:isSave(b)?'Savings':'Living cost',n:b.n||'Bill',a:r2(r.bills[i])})});
   return {which,L}}
 function flowTxt(x){const pr=payRef(),from=pr?refLabel(pr):'',to=destRef(x);
   if(x.t==='Income')return 'Into '+(from||'your pay account');
@@ -2977,6 +2982,7 @@ function gestureTip(pgName){document.querySelectorAll('.gtip').forEach(x=>x.remo
   const row=document.querySelector(`.pg[data-pg=${pgName}] `+SWIPE_SEL.split(',').map(x=>x.trim()).join(`,.pg[data-pg=${pgName}] `));if(!row)return;
   const tip=document.createElement('div');tip.className='gtip';tip.innerHTML='<span>👆 <b>Swipe left</b> on a row to delete · <b>Hold and drag</b> to reorder</span><button type="button" aria-label="Got it">Got it</button>';
   row.parentNode.parentNode.insertBefore(tip,row.parentNode);tip.querySelector('button').addEventListener('click',()=>{persist('dc_bud_tip',true);tip.remove()})}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-bk]');if(!k||!ed||ed.type!=='bill')return;s.bills[ed.i].sv=k.dataset.bk==='1';$('bKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===k));changed();toast(k.dataset.bk==='1'?'Counts as Savings':'Counts as a cost')});
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
