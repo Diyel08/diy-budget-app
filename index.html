@@ -982,110 +982,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 #paySet .pay-f .note{margin:6px 2px 0}
 #payInfo .lnk{font:inherit;padding:0}
 
-/* ================= DESKTOP BENTO (≥1100px): no dead air ================= */
-@media(min-width:1100px){
-  .app{padding-top:16px!important;padding-bottom:16px!important}
-  .pg[data-pg=home].dk-on{display:none}
-  .pg[data-pg=home].dk-on.on{display:block}
-  .dk-on>.home-l,.dk-on>.home-r{display:none!important}
-  .dk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:118px 118px 132px minmax(250px,1fr);gap:14px;height:calc(100vh - 32px);min-height:640px}
-  .dk-c,.dk-hero{border-radius:24px;padding:16px 18px;min-width:0;min-height:0;overflow:hidden;position:relative}
-  .dk-c{background:var(--card);border:1px solid var(--line)}
-  .dk-inc{grid-area:1/1/2/4}.dk-exp{grid-area:2/1/3/4}
-  .dk-hero{grid-area:1/4/3/9}
-  .dk-up{grid-area:1/9/3/13;display:flex;flex-direction:column}
-  .dk-donut{grid-area:3/1/5/5;display:flex;flex-direction:column;align-items:center}
-  .dk-goal{grid-area:3/5/4/7}.dk-debt{grid-area:3/7/4/9}
-  .dk-chart{grid-area:4/5/5/9;display:flex;flex-direction:column}
-  .dk-next{grid-area:3/9/4/13;display:flex;flex-direction:column;justify-content:center;padding:10px}
-  .dk-acc{grid-area:4/9/5/13;display:flex;flex-direction:column}
-  .dk-goal .dk-big,.dk-debt .dk-big{font-size:24px}
-  .dk-h{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:6px}
-  .dk-h h3{font-size:15px;font-weight:600;letter-spacing:-.1px}
-  .dk-h .dk-sub{font-size:12px;color:var(--sub);margin-left:4px}
-  .dk-go{margin-left:auto;width:28px;height:28px;border-radius:50%;background:var(--card2);color:var(--sub);display:grid;place-items:center;font-size:14px;flex:none}
-  .dk-go:hover{background:var(--card3);color:var(--ink)}
-  .dk-big{display:block;font-size:30px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dk-big .of{font-size:15px;font-weight:500;color:var(--sub);letter-spacing:0}
-  .dk-c small{display:block;font-size:12px;color:var(--sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dec{opacity:.38;font-size:.62em;font-weight:600;letter-spacing:0}
-  .chg{margin-left:auto;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--card2)}
-  .chg.up{color:var(--mint)}.chg.dn{color:var(--coral,#ff6f61)}
-  .dk-bar{display:block;height:7px;border-radius:99px;background:var(--card3);margin-top:10px;overflow:hidden}
-  .dk-bar>i{display:block;height:100%;border-radius:inherit;background:var(--mint)}
-  .dk-bar.y>i{background:#ffb547}
-  /* hero: the balance on a light card, with a 30-day bar trail */
-  .dk-hero{background:linear-gradient(135deg,#ffffff 0%,#f5f5f7 38%,#cfe3f8 100%);color:#1d1d1f;border:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px}
-  .dk-hero .hd{display:flex;justify-content:space-between;align-items:flex-start;padding:0;margin:0;position:relative;z-index:1}
-  .dk-hero .hd h1{font-size:15px;font-weight:600;color:#6e6e73;letter-spacing:0}
-  .dk-hero .hd .bal b{font-size:52px;font-weight:600;letter-spacing:-1.6px;color:#1d1d1f}
-  .dk-hero .hd .bal{margin-top:8px}
-  .dk-hero .hd small{color:#6e6e73}
-  .dk-hero .hd .eye{color:#6e6e73}
-  .dk-hero .hd .av{display:none}
-  .dk-hero .hd .pill{background:#1d1d1f!important;color:#fff!important}
-  .dk-spark{position:absolute;right:22px;bottom:18px;width:42%;height:46%;display:flex;align-items:flex-end;gap:3px;opacity:.85}
-  .dk-spark i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#0066cc,#4d94e0)}
-  .dk-spark i.nil{background:rgba(0,0,0,.08)}
-  /* upcoming payments: a tall list that scrolls inside its card */
-  .dk-up .sec-h{margin:0 0 10px!important}
-  .dk-up .sec-h h2{font-size:15px!important;font-weight:600}
-  .dk-up .up{flex:1;overflow:auto;align-content:start;gap:6px;margin-right:-8px;padding-right:8px}
-  .dk-up .pay{background:var(--card2)!important;border:0!important;border-radius:16px}
-  /* donut card */
-  .dk-donut .ring-wrap{width:min(100%,300px)!important;margin:2px auto 0;flex:none}
-  .dk-donut .legend{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
-  .dk-donut .seg{width:100%;margin-top:auto}
-  .dk-donut .seginfo{width:100%}
-  /* paydays chart */
-  .dk-bars{flex:1;display:flex;align-items:stretch;gap:14px;min-height:0;padding:6px 4px 0}
-  .dk-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;max-width:80px;margin:0 auto}
-  .dk-stack{flex:1;width:100%;display:flex;flex-direction:column-reverse;gap:2px;justify-content:flex-start}
-  .dk-stack i{display:block;width:100%;border-radius:8px;background:var(--c);min-height:4px}
-  .dk-col span{font-size:11px;color:var(--sub);white-space:nowrap}
-  .dk-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
-  .dk-leg span{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .dk-leg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-  .dk-chart .empty{flex:1;display:grid;place-items:center}
-  /* next payday */
-  .dk-next .pdcard{margin:0!important;flex:none}
-  .dk-next .dk-list{flex:1}
-  .dk-list{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0}
-  .dk-list button{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;text-align:left}
-  .dk-list button:hover{background:var(--card2)}
-  .dk-list .ic{width:28px;height:28px;border-radius:9px;flex:none}
-  .dk-list b{flex:1;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dk-list span{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-}
-@media(min-width:1100px) and (min-height:860px){
-  .dk-grid{grid-template-rows:128px 128px 140px minmax(250px,1fr)}
-}
-@media(min-width:1100px){
-  .dk-next .pdcard{height:100%;border-radius:18px}
-  .dk-donut{justify-content:space-between}
-  .dk-donut .legend{display:grid;gap:6px}
-  .dk-acc .dk-list{flex:1}
-}
-@media(min-width:1100px){
-  .dk-hero .hd{width:100%;gap:16px}
-  .dk-hero .hd>div:first-child{min-width:0}
-  .dk-hero .hd .hd-r{flex:none;display:flex;align-items:center}
-  .dk-hero .hd .bal b{font-size:clamp(34px,3.4vw,50px)}
-  .dk-h h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dk-list .ic{width:30px;height:30px;border-radius:10px;background:#0066cc;color:#fff;display:grid;place-items:center}
-  .dk-list .ic svg{width:16px;height:16px}
-  .dk-donut .ring-wrap{width:min(100%,340px)!important}
-  .dk-donut .legend{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  .dk-donut .legend button{padding:6px 9px}
-}
-@media(min-width:1100px){
-  .dk-link{cursor:pointer;transition:background .15s}
-  .dk-link:hover{background:var(--card2)}
-  .dk-donut .dk-h .seg{width:auto!important;margin:0 0 0 auto!important;flex:none;padding:3px}
-  .dk-donut .dk-h .seg button{padding:5px 12px;font-size:12px;min-height:0;height:auto}
-  .dk-donut .ring-wrap{flex:1;display:flex;align-items:center;justify-content:center;max-height:none}
-  .dk-donut .legend{margin-top:auto}
-}
 /* desktop-only widgets are hidden on phones */
 .dkw,.ck-side{display:none}
 .hist-cols{display:block}
@@ -1160,8 +1056,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   .hist-cols #logChart{min-height:420px}
   .hist-cols #logChart .dk-bars{flex:1}
 }
-@media(min-width:1100px){html[data-theme=light] .dk-hero{box-shadow:0 0 0 1px var(--line)}}
-@media(min-width:1100px) and (max-width:1359px){.dk-donut .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dk-donut .ring-wrap{width:min(100%,280px)!important}}
 /* extra payment on a debt */
 .xp{margin-top:18px;padding-top:6px;border-top:1px solid var(--line)}
 .xp .cap.sm{font-size:13px;margin:12px 4px 6px}
@@ -1171,67 +1065,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .xp .btn{width:100%}
 .xp .xundo{display:block;margin:12px auto 0;font-size:14px}
 .xp .warn{color:#ffb547}
-
-/* ===== DESKTOP: every tab fills the screen (≥1100px) ===== */
-@media(min-width:1100px){
-  .pg.on:not([data-pg=home]){min-height:calc(100vh - 32px);display:flex!important;flex-direction:column}
-  .pg.on:not([data-pg=home])>.ph{flex:none}
-  /* Payday */
-  .pg[data-pg=payday]>[data-yp]:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
-  #ckBody{flex:1}
-  .ck-left{min-height:calc(100vh - 210px)}
-  .ck-side{flex:1}.ck-side>.ck-card:last-child{flex:1}
-  .plan-cols{flex:1;align-items:stretch!important}
-  .plan-side{display:flex;flex-direction:column}.plan-side .sum{flex:1}
-  .plan-main{grid-template-rows:auto 1fr}
-  .plan-main>[data-pp=bills]{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column}
-  .plan-main>[data-pp=bills] .list{flex:1}
-  #planDebts{grid-column:2;grid-row:2;padding:16px 18px}
-  .pdrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-  .pdrow:first-of-type{border-top:0}
-  .pdrow span{flex:1;min-width:0}.pdrow b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pdrow small{font-size:12px;color:var(--sub);margin:1px 0 0}
-  .pdrow em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
-  .alloc-l.one{grid-template-columns:1fr}
-  .hist-cols{flex:1;align-items:stretch!important}
-  .hist-l{display:flex;flex-direction:column;gap:14px}
-  .hist-l>.add{margin:0!important}
-  #logTypes{flex:1;padding:16px 18px}
-  #logChart{position:static;height:auto}
-  /* Money */
-  .pg[data-pg=wallet] .cols2{flex:1;align-items:stretch!important}
-  .pg[data-pg=wallet] .col{display:flex;flex-direction:column}
-  #mTrend{margin-top:14px;padding:16px 18px;flex:1;display:flex;flex-direction:column;min-height:200px}
-  .trend{flex:1;display:flex;align-items:flex-end;gap:4px;min-height:120px;padding-top:8px}
-  .trend i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#4d94e0,#0066cc);min-height:4px}
-  .trend i:hover{filter:brightness(1.2)}
-  .trend-x{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:6px}
-  /* Debts */
-  .pg[data-pg=bills] .cols2{flex:1;align-items:stretch!important}
-  .pg[data-pg=bills] .col{display:flex;flex-direction:column}
-  #dTime,#dNext{flex:1;display:flex;flex-direction:column}
-  #dNext .dk-bars.mini{flex:1;height:auto;min-height:190px}
-  .dk-trio.top{margin:0 0 4px;border:0;padding:0}
-  .dk-trio.top b{font-size:22px}
-  /* Settings: three even columns, last card in each stretches */
-  .pg[data-pg=settings] .set{flex:1;display:grid!important;columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:16px;align-items:stretch}
-  .pg[data-pg=settings] .set>*{margin:0!important}
-  .s-data{grid-column:1;grid-row:1}.s-prof{grid-column:1;grid-row:2}.s-tips{grid-column:1;grid-row:3}
-  .s-pay{grid-column:2;grid-row:1/3}.s-about{grid-column:2;grid-row:3}
-  .s-disp{grid-column:3;grid-row:1}.s-back{grid-column:3;grid-row:2/4}
-  .pg[data-pg=settings] .set .foot{grid-column:1/-1;grid-row:4}
-  .s-tips,.s-about,.s-back,.s-pay{display:flex!important;flex-direction:column}
-  .s-tips>.list,.s-about>.data-card,.s-back>.list,.s-pay>.list{flex:1}
-  .tips .it{min-height:0;padding:11px 14px}
-  .tips .it small{white-space:normal}
-  #aboutCard .dr{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
-  #aboutCard .dr:first-child{border-top:0}
-  #aboutCard .dr span{color:var(--sub)}#aboutCard .dr b{font-weight:500;text-align:right}
-}
-@media(min-width:1100px){.plan-main{align-content:stretch!important}.plan-main>[data-pp=bills]>.list{display:flex;flex-direction:column}.plan-main>[data-pp=bills]>.list>.add{margin-top:auto}}
-#gLinks .also{font-size:11px;opacity:.6;font-weight:500}
-#gLinkNote{margin-top:8px}
-input[readonly]{opacity:.85}
 
 /* ===== Accessibility pass: readable contrast, clear focus, calmer motion ===== */
 html[data-theme=light]{--sub:#5c5c61;--green:#157a3e;--mint:#157a3e}
@@ -1303,7 +1136,156 @@ html[data-theme=light] #sumStay.neg{color:#c4312b}
 .mvrow{margin-top:14px}.mvrow .btn[disabled]{opacity:.35}
 /* mobile: five tabs incl. Settings, touch targets stay ≥44px */
 @media(max-width:899px){.tabbar button[data-tab]{min-width:44px}.tabbar button[data-tab]::after{font-size:9.5px}}
-@media(min-width:1100px){.dk-acc .setup{margin:0 0 10px;padding:4px 0 0;border:0;background:none}.dk-acc .setup .su-i{min-height:40px;font-size:14px}}
+
+/* =====================================================================
+   DESKTOP WORKSPACE (≥1100px) — one layer for every desktop rule below.
+   Natural heights, one content width, a header per page, real tables.
+   ===================================================================== */
+@media(min-width:1100px){
+  /* frame */
+  .app{padding:24px 0 40px calc(var(--side) + 32px)!important}
+  .scr{width:100%!important;max-width:1560px!important;margin:0 auto!important;padding:0 32px 0 8px!important}
+  .pg.on{min-height:0!important}
+  html{scrollbar-width:thin!important;scrollbar-color:var(--line) transparent}
+  html::-webkit-scrollbar{display:block!important;width:10px!important}
+  html::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:2px solid var(--bg)}
+  /* shared card + text system */
+  .ws-c,.dk-c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
+  .dk-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .dk-h h3{font-size:16px;font-weight:650;letter-spacing:-.1px;white-space:nowrap}
+  .dk-sub{font-size:13px;color:var(--sub)}
+  .dk-go{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--card2);color:var(--sub);display:grid;place-items:center;font-size:14px;flex:none}
+  .dk-go:hover{background:var(--card3);color:var(--ink)}
+  .dec{opacity:.45;font-size:.6em;font-weight:600}
+  .chg{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--card2);margin-left:4px}
+  .chg.up{color:var(--mint)}.chg.dn{color:var(--coral,#ff6f61)}
+  .dk-bar{display:block;height:6px;border-radius:99px;background:var(--card3);overflow:hidden}
+  .dk-bar>i{display:block;height:100%;border-radius:inherit;background:var(--mint)}
+  .dk-bars{display:flex;align-items:stretch;gap:12px;height:200px;padding-top:4px}
+  .dk-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;max-width:72px;margin:0 auto}
+  .dk-stack{flex:1;width:100%;display:flex;flex-direction:column-reverse;gap:2px}
+  .dk-stack i{display:block;width:100%;border-radius:7px;background:var(--c);min-height:3px}
+  .dk-col span{font-size:12px;color:var(--sub);white-space:nowrap}
+  .dk-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .dk-leg span{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+  .dk-leg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .eg b{display:block;font-size:16px;font-weight:650;margin-bottom:8px}
+  .eg ol{margin:0 0 14px;padding-left:20px;display:grid;gap:8px}
+  .eg li{font-size:14px;line-height:1.45;color:var(--sub)}.eg li b{display:inline;font-size:inherit;color:var(--ink);margin:0}
+  .eg .btn.sm{width:auto;padding:9px 16px;min-height:38px}
+  .lnk{font:inherit;color:var(--blue-l);padding:0}
+
+  /* ---------- HOME ---------- */
+  .dk-on>.home-l,.dk-on>.home-r{display:none!important}
+  .ws{display:flex;flex-direction:column;gap:16px}
+  .ws-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:4px 2px 4px}
+  .ws-h h1{font-size:30px;font-weight:700;letter-spacing:-.6px}
+  .ws-h small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+  .ws-act{display:flex;gap:10px}
+  .ws-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font:600 14px var(--sf)}
+  .ws-btn.ghost{background:var(--card2);color:var(--ink)}
+  .ws-btn svg{width:18px;height:18px}
+  .ws-btn:hover{filter:brightness(1.08)}
+  .ws-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .kpi small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+  .kpi b{display:block;font-size:30px;font-weight:700;letter-spacing:-.8px;margin:6px 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi b.neg{color:#ff6f61}
+  .kpi em{display:block;font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dkBal{background:linear-gradient(135deg,#0066cc,#004a99);border:0;color:#fff}
+  #dkBal small,#dkBal em,#dkBal .lnk{color:rgba(255,255,255,.8)}
+  .ws-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+  .ws-side{display:flex;flex-direction:column;gap:16px}
+  #dkNext .pdcard{margin:0!important}
+  #dkNext .setup{margin:0 0 16px}
+  #dkUp .sec-h{display:none}
+  #dkUp:has(#upList:empty),#dkUp .up:empty{display:none}
+  #dkUp .up{display:flex;flex-direction:column;gap:8px}
+  #dkUp .pay{background:var(--card2)!important;border:0!important;border-radius:14px}
+  #dkUp::before{content:"Upcoming payments";display:block;font-size:16px;font-weight:650;margin-bottom:12px}
+  .gl{display:block;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}
+  .gl:first-of-type{border-top:0;padding-top:0}
+  .gl span{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .gl b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gl em{font-style:normal;font-size:13px;font-weight:600;color:var(--sub)}
+  .gl small{display:block;font-size:12px;color:var(--sub);margin-top:5px}
+  /* tables */
+  .ws-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .ws-t th{text-align:left;font-size:12px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;padding:0 10px 8px;border-bottom:1px solid var(--line)}
+  .ws-t td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ws-t tr:last-child td{border-bottom:0}
+  .ws-t tbody tr{cursor:pointer}.ws-t tbody tr:hover td{background:var(--card2)}
+  .ws-t tbody tr:hover td:first-child{border-radius:10px 0 0 10px}.ws-t tbody tr:hover td:last-child{border-radius:0 10px 10px 0}
+  .ws-t .r{text-align:right}.ws-t .pos{color:var(--mint)}
+  .ws-t .n{font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+  .ws-t .n small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px}
+  .ws-t .ac{color:var(--sub);max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+  html[data-theme=light] .tag{background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 70%,#000)}
+  .ws-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+  .ws-donut{display:flex;flex-direction:column;align-items:center}
+  .ws-donut .dk-h{width:100%}
+  .ws-donut .dk-h .seg{width:auto!important;margin:0 0 0 auto!important;padding:3px}
+  .ws-donut .dk-h .seg button{padding:5px 12px;font-size:12px;min-height:0;height:auto}
+  .ws-donut .ring-wrap{width:min(100%,300px)!important;margin:0 auto}
+  .ws-donut .legend{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:8px}
+  .ws-donut .seginfo{width:100%}
+
+  /* ---------- PAYDAY ---------- */
+  .ck-left{display:flex;flex-direction:column;gap:16px}
+  .ck-side{display:flex;flex-direction:column;gap:16px}
+  .plan-main{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .plan-main>[data-pp]{display:block!important;margin:0!important}
+  #planSeg{display:none!important}
+  .plan-main>[data-pp=pay]{grid-column:1;grid-row:1}.plan-main>[data-pp=split]{grid-column:2;grid-row:1}
+  .plan-main>[data-pp=bills]{grid-column:1;grid-row:2}
+  #planDebts{grid-column:2;grid-row:2}
+  .plan-main>[data-pp=pay]::before,.plan-main>[data-pp=split]::before{display:block;font-size:16px;font-weight:650;margin:0 0 10px 2px}
+  .plan-main>[data-pp=pay]::before{content:"Pay"}.plan-main>[data-pp=split]::before{content:"Savings split"}
+  .hist-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+  .hist-l{display:flex;flex-direction:column;gap:16px}
+  #logChart{display:flex;flex-direction:column}
+  /* ---------- MONEY / DEBTS ---------- */
+  .pg[data-pg=wallet] .cols2,.pg[data-pg=bills] .cols2{align-items:start!important}
+  #mAlloc,#mTrend,#dTime,#dNext{margin-top:16px}
+  .trend{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:8px}
+  .trend i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#4d94e0,#0066cc);min-height:4px}
+  .trend-x{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px}
+  .dk-bars.mini{height:180px}
+  #mTrend:empty,#logChart:empty,#dTime:empty,#dNext:empty,#mAlloc:empty,#logTypes:empty,#planDebts:empty{display:none!important}
+  /* ---------- SETTINGS ---------- */
+  .pg[data-pg=settings] .set{display:grid!important;columns:auto!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .pg[data-pg=settings] .set>*{margin:0!important}
+  .s-data{grid-column:1;grid-row:1}.s-prof{grid-column:1;grid-row:2}.s-tips{grid-column:1;grid-row:3}
+  .s-pay{grid-column:2;grid-row:1}.s-about{grid-column:2;grid-row:2}
+  .s-disp{grid-column:3;grid-row:1}.s-back{grid-column:3;grid-row:2}
+  .pg[data-pg=settings] .set .foot{grid-column:1/-1}
+  #aboutCard .dr{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+  #aboutCard .dr:first-child{border-top:0}#aboutCard .dr span{color:var(--sub)}#aboutCard .dr b{font-weight:500;text-align:right}
+}
+@media(min-width:1100px) and (max-width:1365px){
+  .ws-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-main{grid-template-columns:minmax(0,1fr) 320px}
+  .ws-row{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-row #dkChart{grid-column:1/-1}
+}
+@media(min-width:1100px){.pg[data-pg=home].dk-on.on{display:block!important;grid-template-columns:none!important}.pg[data-pg=home].dk-on:not(.on){display:none!important}}
+@media(min-width:1100px){
+  .pdrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .pdrow:first-of-type{border-top:0}
+  .pdrow span{flex:1;min-width:0}.pdrow b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pdrow small{display:block;font-size:12px;color:var(--sub);margin:1px 0 0}
+  .pdrow em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+  .alloc-l.one{grid-template-columns:1fr}
+}
+@media(min-width:1100px){
+  #dkAct .ws-t{table-layout:fixed}
+  #dkAct .ws-t th:nth-child(1),#dkAct .ws-t td:nth-child(1){width:72px}
+  #dkAct .ws-t th:nth-child(3),#dkAct .ws-t td:nth-child(3){width:104px}
+  #dkAct .ws-t th:nth-child(4),#dkAct .ws-t td:nth-child(4){width:24%}
+  #dkAct .ws-t th:nth-child(5),#dkAct .ws-t td:nth-child(5){width:128px}
+  #dkAct .ws-t td{overflow:hidden;text-overflow:ellipsis}
+  #dkAct .ws-t .n{max-width:none}
+}
+@media(min-width:1100px) and (max-width:1499px){#dkAct .ws-t th:nth-child(4),#dkAct .ws-t td:nth-child(4){display:none}}
 
 </style>
 </head>
@@ -2746,13 +2728,13 @@ document.addEventListener('mouseout',e=>{if(!rtRow)return;const to=e.relatedTarg
 addEventListener('scroll',rtHide,true);addEventListener('resize',rtHide);
 /* drag with the mouse (grip): same feel as the phone's hold-and-drag */
 function mDragStart(row,e){const info=rowInfo(row);if(!info||info.rows.length<2)return;rtHide();
-  dg={row,k:info.k,list:row.parentNode,rows:info.rows,y0:e.clientY,x0:e.clientX,on:true,mouse:true};
+  dg={row,k:info.k,list:row.parentNode,rows:info.rows,y0:e.clientY,x0:e.clientX,on:true,mouse:true,z:parseFloat(getComputedStyle(document.querySelector('.app')).zoom)||1};
   dg.from=info.i;dg.to=dg.from;dg.tops=dg.rows.map(r=>r.getBoundingClientRect().top);dg.hs=dg.rows.map(r=>r.getBoundingClientRect().height);
   document.body.classList.add('dragging');row.classList.add('lifted');dg.rows.forEach(r=>{if(r!==row)r.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)'});swEat=true}
-document.addEventListener('pointermove',e=>{if(!dg||!dg.mouse)return;const dy=e.clientY-dg.y0;dg.row.style.transform=`translateY(${dy}px) scale(1.02)`;
+document.addEventListener('pointermove',e=>{if(!dg||!dg.mouse)return;const dy=e.clientY-dg.y0;dg.row.style.transform=`translateY(${dy/dg.z}px) scale(1.02)`;
   const mid=dg.tops[dg.from]+dg.hs[dg.from]/2+dy;let to=dg.from;
   dg.rows.forEach((r,i)=>{const c=dg.tops[i]+dg.hs[i]/2;if(i<dg.from&&mid<c)to=Math.min(to,i);if(i>dg.from&&mid>c)to=Math.max(to,i)});
-  if(to!==dg.to){dg.to=to;const H=dg.hs[dg.from];dg.rows.forEach((r,i)=>{if(r===dg.row)return;let y=0;if(dg.from<to&&i>dg.from&&i<=to)y=-H;if(dg.from>to&&i<dg.from&&i>=to)y=H;r.style.transform=y?`translateY(${y}px)`:''})}});
+  if(to!==dg.to){dg.to=to;const H=dg.hs[dg.from];dg.rows.forEach((r,i)=>{if(r===dg.row)return;let y=0;if(dg.from<to&&i>dg.from&&i<=to)y=-H;if(dg.from>to&&i<dg.from&&i>=to)y=H;r.style.transform=y?`translateY(${y/dg.z}px)`:''})}});
 document.addEventListener('pointerup',()=>{if(dg&&dg.mouse)dgEnd()});
 /* right-click menu */
 let cm=null;
@@ -2805,46 +2787,51 @@ const chg=(a,b)=>{if(!b)return '';const p=Math.round((a-b)/Math.abs(b)*100);if(!
 let dkMoved=null;
 function dkMount(){const sec=document.querySelector('[data-pg=home]');if(!sec)return;
   if(DK.matches&&!dkMoved){
-    const g=document.createElement('div');g.className='dk-grid';g.id='dkGrid';
-    g.innerHTML=`<div class="dk-c dk-inc" id="dkInc"></div><div class="dk-c dk-exp" id="dkExp"></div><div class="dk-hero" id="dkHero"><div id="dkHeroIn"></div><div class="dk-spark" id="dkSpark"></div></div>
-      <div class="dk-c dk-up" id="dkUp"></div><div class="dk-c dk-donut" id="dkDonut"><div class="dk-h" id="dkDonutH"><h3>Your pay</h3></div></div>
-      <div class="dk-c dk-goal dk-link" id="dkGoal" data-go="wallet"></div><div class="dk-c dk-debt dk-link" id="dkDebt" data-go="bills"></div><div class="dk-c dk-chart" id="dkChart"></div>
-      <div class="dk-c dk-next" id="dkNext"></div><div class="dk-c dk-acc" id="dkAcc"></div>`;
+    const g=document.createElement('div');g.className='ws';g.id='dkGrid';
+    g.innerHTML=`<header class="ws-h"><div><h1 id="wsTitle">Home</h1><small id="wsSub"></small></div><div class="ws-act"><button type="button" class="ws-btn ghost" id="wsEye"></button><button type="button" class="ws-btn" id="wsAdd">+ Add new</button></div></header>
+      <div class="ws-kpi"><div class="ws-c kpi" id="dkBal"></div><div class="ws-c kpi" id="dkInc"></div><div class="ws-c kpi" id="dkStay"></div><div class="ws-c kpi" id="dkDebt"></div></div>
+      <div class="ws-main"><section class="ws-c" id="dkAct"></section><aside class="ws-side"><div id="dkNext"></div><section class="ws-c" id="dkUp"></section><section class="ws-c" id="dkGoal"></section></aside></div>
+      <div class="ws-row"><section class="ws-c" id="dkAcc"></section><section class="ws-c ws-donut" id="dkDonut"><div class="dk-h" id="dkDonutH"><h3>Your pay</h3></div></section><section class="ws-c" id="dkChart"></section></div>`;
     sec.appendChild(g);
-    const mv=[[sec.querySelector('.hd'),'dkHeroIn'],[sec.querySelector('.home-r .sec-h'),'dkUp'],[$('upList'),'dkUp'],[sec.querySelector('.ring-wrap'),'dkDonut'],[$('legend'),'dkDonut'],[$('segInfo'),'dkDonut'],[$('range'),'dkDonutH'],[$('pdCard'),'dkNext'],[$('setupCard'),'dkAcc']];
+    const mv=[[$('setupCard'),'dkNext'],[$('pdCard'),'dkNext'],[sec.querySelector('.home-r .sec-h'),'dkUp'],[$('upList'),'dkUp'],[sec.querySelector('.ring-wrap'),'dkDonut'],[$('legend'),'dkDonut'],[$('segInfo'),'dkDonut'],[$('range'),'dkDonutH']];
     dkMoved=mv.filter(([el])=>el).map(([el,to])=>{const r={el,parent:el.parentNode,next:el.nextSibling};$(to).appendChild(el);return r});
-    sec.classList.add('dk-on')}
+    sec.classList.add('dk-on');
+    $('wsAdd').addEventListener('click',()=>openSheet('addSheet'));$('wsEye').addEventListener('click',()=>toggleHide())}
   else if(!DK.matches&&dkMoved){dkMoved.slice().reverse().forEach(r=>r.parent.insertBefore(r.el,r.next));dkMoved=null;const g=$('dkGrid');if(g)g.remove();sec.classList.remove('dk-on')}}
 try{DK.addEventListener('change',()=>{dkMount();render()})}catch(_){DK.addListener&&DK.addListener(()=>{dkMount();render()})}
 function lastPaydays(n){const today=iso(new Date());return sortedLog().filter(p=>String(p.date)<=today||p.date===curPd()).slice(0,n)}
-function renderDk(){if(!dkMoved)return;const H=hidden;
-  /* this payday in / out, compared with the one before */
+function renderDk(){if(!dkMoved)return;const H=hidden,hp=v=>H?'••••••':v;
+  const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',fn=firstName();
+  $('wsTitle').textContent=greet+(fn?', '+fn:'');
+  const cp=curPd(),cd=T.parse(cp);$('wsSub').textContent=dLong(new Date())+' · next payday '+(cd?dShort(cd):'—');
+  $('wsEye').innerHTML=(H?ICONS.eye||'':ICONS.eyeoff||'')+(H?' Show amounts':' Hide amounts');
+  const tot=s.bank.reduce((x,a)=>x+bankPHP(a),0);
+  $('dkBal').innerHTML=`<small>Total balance</small><b>${hp(pesoDk(tot))}</b><em>${s.bank.length?s.bank.length+' account'+(s.bank.length>1?'s':''):'<button type="button" class="lnk" data-go="wallet">Add your accounts</button>'}</em>`;
   const L=lastPaydays(2),p=L[0],q=L[1],a=p?lTot(p):{inc:num(s.net),out:0,by:{}},b=q?lTot(q):null;
-  $('dkInc').innerHTML=`<div class="dk-h"><h3>Came in</h3>${b?chg(a.inc,b.inc):''}</div><b class="dk-big">${pesoDk(a.inc,H)}</b><small>${p?'Payday '+dShort(T.parse(p.date)):'Your net pay'}${a.by['Income']?' · incl. '+(H?'••••':peso(a.by['Income']))+' extra':''}</small>`;
-  $('dkExp').innerHTML=`<div class="dk-h"><h3>Moved / spent</h3>${b?chg(a.out,b.out):''}</div><b class="dk-big">${pesoDk(a.out,H)}</b><small>${a.inc?Math.round(a.out/a.inc*100)+'% of what came in':'Tick items in the checklist'}</small>`;
-  /* balance spark: total of all accounts, day by day, last 30 days */
-  const today=new Date(new Date().toDateString()),firstD=s.bank.reduce((m2,acc)=>{const h0=(acc.hist||[])[0];return h0&&(!m2||String(h0.d)<m2)?String(h0.d):m2},''),since=firstD?Math.round((today-T.parse(firstD))/864e5)+1:7,days=Math.max(7,Math.min(30,since)),vals=[];
-  for(let k=days-1;k>=0;k--){const d=iso(new Date(today.getFullYear(),today.getMonth(),today.getDate()-k));let tot=0,any=false;
-    s.bank.forEach(acc=>{const Hh=(acc.hist||[]).filter(e=>String(e.d)<=d);const last=Hh.length?num(Hh[Hh.length-1].bal):null;if(last!=null){any=true;tot+=acc.cur==='USD'?last*num(s.usd):last}});vals.push(any?tot:null)}
-  const vv=vals.filter(v=>v!=null),mx=Math.max(...vv,1),mn=Math.min(...vv,mx),rg=mx-mn||1;
-  $('dkSpark').innerHTML=vals.map(v=>`<i style="height:${v==null?4:18+(v-mn)/rg*82}%" class="${v==null?'nil':''}"></i>`).join('');
-  /* emergency fund */
-  const m=meData();
-  $('dkGoal').innerHTML=`<div class="dk-h"><h3>Emergency fund</h3></div>${m.ef?`<b class="dk-big">${H?'••••••':peso(Math.round(m.efSaved))}</b><i class="dk-bar"><i style="width:${Math.min(m.efp,1)*100}%"></i></i><small>${Math.round(m.efp*100)}% of ${peso(m.ef.g)}${m.efFrom?' · '+escapeHTML(m.efFrom):''}</small>`:'<small>Add an Emergency fund goal in Money.</small>'}`;
-  /* debts */
-  let tot=0,paid=0;s.loans.forEach(l=>{const t2=num(l.total);if(t2){tot+=t2*num(l.a);paid+=Math.min(num(l.paid),t2)*num(l.a)}});
-  $('dkDebt').innerHTML=`<div class="dk-h"><h3>Debts left</h3></div>${m.dAmt?`<b class="dk-big">${H?'••••••':peso(Math.round(m.dAmt))}</b><i class="dk-bar y"><i style="width:${tot?paid/tot*100:0}%"></i></i><small>${tot?Math.round(paid/tot*100)+'% paid':''}${m.dLast?' · free by '+m.dLast.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):''}</small>`:`<b class="dk-big">₱0</b><small>${s.loans.length?'All paid off 🎉':'No debts added'}</small>`}`;
+  $('dkInc').innerHTML=`<small>This payday</small><b>${hp(pesoDk(a.inc))}</b><em>${p?'Out '+(H?'••••':peso(Math.round(a.out)))+' · '+dShort(T.parse(p.date)):'Your net pay'}${b?' '+chg(a.inc,b.inc):''}</em>`;
+  const r=calc(cp);
+  $('dkStay').innerHTML=`<small>Stays in main account</small><b class="${r.stay<0?'neg':''}">${num(s.net)?hp(pesoDk(r.stay)):'—'}</b><em>${num(s.net)?'After bills, debts and savings':'<button type="button" class="lnk" data-go="plan">Set up your plan</button>'}</em>`;
+  const m=meData();let dt=0,dp=0;s.loans.forEach(l=>{const t2=num(l.total);if(t2){dt+=t2*num(l.a);dp+=Math.min(num(l.paid),t2)*num(l.a)}});
+  $('dkDebt').innerHTML=`<small>Debts left</small><b>${hp(pesoDk(m.dAmt||0))}</b><em>${m.dAmt?(dt?Math.round(dp/dt*100)+'% paid':'')+(m.dLast?' · free by '+m.dLast.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):''):(s.loans.length?'All paid off 🎉':'No debts added')}</em>`;
+  /* recent activity: every payday entry, newest first */
+  const act=[];s.log.forEach(pp=>pp.items.forEach((x,ix)=>{if(!(num(x.a)>0))return;act.push({id:pp.id,ix,d:pp.date,n:x.n||x.t,t:x.t,ac:x.acct||'',a:num(x.a)})}));
+  act.sort((x,y)=>String(y.d).localeCompare(String(x.d)));
+  $('dkAct').innerHTML=`<div class="dk-h"><h3>Recent activity</h3><small class="dk-sub">${act.length} entr${act.length===1?'y':'ies'}</small><button class="dk-go" type="button" data-go="payday" aria-label="Open Payday">↗</button></div>
+    ${act.length?`<table class="ws-t"><thead><tr><th>Date</th><th>Item</th><th>Type</th><th>Account</th><th class="r">Amount</th></tr></thead><tbody>${act.slice(0,12).map(x=>{const inc=x.t==='Income';return `<tr data-act="${x.id}"><td>${dShort(T.parse(x.d))}</td><td class="n">${escapeHTML(x.n)}</td><td><span class="tag" style="--c:${inc?C.main:x.t==='Savings'?C.save:x.t==='Loan & Coop'?C.loan:C.bills}">${escapeHTML(x.t==='Loan & Coop'?'Debt':x.t)}</span></td><td class="ac">${escapeHTML(shortAcct(x.ac)||'—')}</td><td class="r ${inc?'pos':''}">${H?'••••':(inc?'+':'−')+peso2(x.a)}</td></tr>`}).join('')}</tbody></table>`
+      :emptyGuide('Nothing logged yet',['Set up your Plan once: pay, bills, debts, savings.','On payday, tick each item in the Checklist.','Every tick shows up here with its account and amount.'],'Open the Plan','plan')}`;
+  /* goals */
+  $('dkGoal').innerHTML=`<div class="dk-h"><h3>Savings goals</h3><button class="dk-go" type="button" data-go="wallet:goals" aria-label="Open goals">↗</button></div>${s.accts.length?s.accts.map(g=>{const sv=goalSaved(g),gg=num(g.g),pr=gg?Math.min(sv/gg,1):0;return `<button type="button" class="gl" data-go="wallet:goals"><span><b>${escapeHTML(g.n||'Goal')}</b><em>${Math.round(pr*100)}%</em></span><i class="dk-bar"><i style="width:${pr*100}%"></i></i><small>${H?'••••':peso(Math.round(sv))} of ${peso(gg)}</small></button>`}).join(''):'<small>No goals yet. <button type="button" class="lnk" data-go="wallet:goals">Add one</button></small>'}`;
   /* paydays chart: where each payday went */
   const P=sortedLog().slice(0,6).reverse(),K=[['Living cost','Bills',C.bills],['Loan & Coop','Debts',C.loan],['Savings','Savings',C.save]];
   const rows=P.map(x=>{const t2=lTot(x);return {d:x.date,by:t2.by,inc:t2.inc,left:Math.max(t2.inc-t2.out,0)}});
   const top=Math.max(...rows.map(r=>Math.max(r.inc,K.reduce((s2,k)=>s2+(r.by[k[0]]||0),0)+r.left)),1);
   $('dkChart').innerHTML=`<div class="dk-h"><h3>Paydays</h3><small class="dk-sub">Where each payday went</small><button class="dk-go" type="button" data-go="payday" aria-label="Open Payday">↗</button></div>
     ${rows.length?`<div class="dk-bars">${rows.map(r=>`<div class="dk-col" title="${dShort(T.parse(r.d))}"><div class="dk-stack">${[...K.map(k=>[r.by[k[0]]||0,k[2],k[1]]),[r.left,C.main,'Left']].map(([v,c,n])=>v>0?`<i style="height:${v/top*100}%;--c:${c}" title="${n}: ${H?'••••':peso(Math.round(v))}"></i>`:'').join('')}</div><span>${dShort(T.parse(r.d))}</span></div>`).join('')}</div>
-    <div class="dk-leg">${[...K.map(k=>[k[1],k[2]]),['Left',C.main]].map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</div>`:'<div class="empty">Log your first payday to see this chart.</div>'}`;
+    <div class="dk-leg">${[...K.map(k=>[k[1],k[2]]),['Left',C.main]].map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</div>`:emptyGuide('How a payday works here',['<b>Plan</b>: enter your net pay, bills, debts and savings once.','<b>Checklist</b>: on payday, tick each item as you move the money.','<b>History</b>: every payday is saved, and this chart fills in.'],'Open the Plan','plan')}`;
   /* accounts */
-  const suKeep=$('setupCard');
-  $('dkAcc').innerHTML=`<div class="dk-h"><h3>Accounts</h3><button class="dk-go" type="button" data-go="wallet" aria-label="Open Money">↗</button></div><div class="dk-list">${s.bank.length?s.bank.map(acc=>`<button type="button" data-go="wallet"><i class="ic" style="--c:#0066cc">${ICONS.bank}</i><b>${escapeHTML(acc.n||'Account')}</b><span>${H?'••••••':money(acc,acctBal(acc))}</span></button>`).join(''):'<div class="empty">Add your accounts in Money.</div>'}</div>`;if(suKeep){const h=$('dkAcc').querySelector('.dk-h');h.after(suKeep)}
+  $('dkAcc').innerHTML=`<div class="dk-h"><h3>Accounts</h3><button class="dk-go" type="button" data-go="wallet" aria-label="Open Money">↗</button></div>${s.bank.length?`<table class="ws-t"><tbody>${s.bank.map((acc,i)=>{const G=s.accts.filter(g=>linksOf(g).some(l=>l.a===acc.n)).map(g=>g.n);return `<tr data-acc="${i}"><td class="n">${escapeHTML(acc.n||'Account')}<small>${escapeHTML(G.length?'For '+G.join(', '):acc.role||'')}</small></td><td class="r">${H?'••••':money(acc,acctBal(acc))}</td></tr>`}).join('')}</tbody></table>`:emptyGuide('Add your accounts',['Start with the account your pay goes into.','Add e-wallets and savings banks.'],'Open Money','wallet')}`;
 }
+document.addEventListener('click',e=>{const a=e.target.closest('tr[data-act]');if(a){lDetail(a.dataset.act);return}const b=e.target.closest('tr[data-acc]');if(b){editAcct(+b.dataset.acc,false)}});
 /* desktop-only side cards: fill the space with what helps on payday */
 function ckSide(p,tt){if(!DK.matches)return '';const H=hidden,mask=v=>H?'••••':v;
   const K=[['Income','Extra income',C.main],['Loan & Coop','Debts',C.loan],['Savings','Savings',C.save],['Living cost','Bills & living',C.bills],['Other','Other','#a1a1a6']];
@@ -2857,7 +2844,7 @@ function ckSide(p,tt){if(!DK.matches)return '';const H=hidden,mask=v=>H?'••�
     return `<div class="np"><b>${dShort(d)}</b><small>${dn<=1?'tomorrow':'in '+dn+' days'}</small><span>${out?mask(peso(Math.round(out)))+' planned out':'—'}</span></div>`}).join('')}</div>`;
   return `<div class="ck-side">${by}${up}</div>`}
 function renderLogChart(){const box=$('logChart');if(!box)return;if(!DK.matches){box.innerHTML='';return}const H=hidden;
-  const P=sortedLog().slice(0,10).reverse();if(!P.length){box.innerHTML='';return}
+  const P=sortedLog().slice(0,10).reverse();if(!P.length){box.innerHTML=emptyGuide('Your payday history',['Each payday you tick in the Checklist is saved here.','You can also log a past payday by hand.','Once there are a few, this chart shows what came in vs what went out.']);return}
   const R2=P.map(x=>{const t2=lTot(x);return {d:x.date,inc:t2.inc,out:t2.out,sv:t2.by['Savings']||0}}),top=Math.max(...R2.map(r=>Math.max(r.inc,r.out)),1);
   const tin=R2.reduce((a,r)=>a+r.inc,0),tout=R2.reduce((a,r)=>a+r.out,0),tsv=R2.reduce((a,r)=>a+r.sv,0);
   box.innerHTML=`<div class="dk-h"><h3>In vs out</h3><small class="dk-sub">last ${R2.length} payday${R2.length>1?'s':''}</small></div>
@@ -2870,7 +2857,7 @@ function renderAlloc(){const box=$('mAlloc');if(!box)return;if(!DK.matches||!s.b
   box.innerHTML=`<div class="dk-h"><h3>Where your money is</h3><small class="dk-sub">${H?'••••':peso(Math.round(tot))} total</small></div>
     <div class="alloc">${A.map((a,i)=>`<i style="width:${a.v/tot*100}%;--c:${pal[i%pal.length]}" title="${escapeHTML(a.n)}"></i>`).join('')}</div>
     <div class="alloc-l">${A.map((a,i)=>`<div><span><i style="--c:${pal[i%pal.length]}"></i>${escapeHTML(a.n)}</span><b>${Math.round(a.v/tot*100)}%</b><em>${H?'••••':peso(Math.round(a.v))}</em></div>`).join('')}</div>`}
-function renderDebtTime(){const box=$('dTime');if(!box)return;if(!DK.matches||!s.loans.length){box.innerHTML='';box.hidden=true;const nb=$('dNext');if(nb){nb.innerHTML='';nb.hidden=true}return}box.hidden=false;const H=hidden;
+function renderDebtTime(){const box=$('dTime');if(!box)return;if(DK.matches&&!s.loans.length){box.hidden=false;box.innerHTML=emptyGuide('Track what you owe',['<b>Add debt</b> for amounts taken from each payday (loans, coop).','<b>Add payment tracker</b> for due dates (installments, phone loan).','Use the same name for both and they stay in sync: ticking it on payday marks it paid.']);const nb=$('dNext');if(nb){nb.innerHTML='';nb.hidden=true}return}if(!DK.matches||!s.loans.length){box.innerHTML='';box.hidden=true;const nb=$('dNext');if(nb){nb.innerHTML='';nb.hidden=true}return}box.hidden=false;const H=hidden;
   const rows=s.loans.map(l=>{const t2=num(l.total),pd=Math.min(num(l.paid),t2||Infinity),i=debtInfo(l);return {n:l.n||'Debt',pr:t2?pd/t2:0,left:debtLeft(l),i}});
   const nx=paydaysFrom(new Date(Date.now()-864e5*6),8).filter(d=>d>=new Date(new Date().toDateString())).slice(0,6),outs=nx.map(d=>{const r=calc(iso(d));return r.loan}),top=Math.max(...outs,1);
   let pdT=0,lfT=0;s.loans.forEach(l=>{const t2=num(l.total);if(t2){pdT+=Math.min(num(l.paid),t2)*num(l.a)}const ii=debtInfo(l);if(ii)lfT+=ii.amt});const lastAll=rows.reduce((m2,r)=>r.i&&(!m2||r.i.last>m2)?r.i.last:m2,null);
@@ -2946,7 +2933,7 @@ function renderLogTypes(){const box=$('logTypes');if(!box)return;if(!DK.matches|
   box.innerHTML=`<div class="dk-h"><h3>All paydays, by type</h3><small class="dk-sub">${s.log.length} payday${s.log.length>1?'s':''}</small></div>
     ${K.map(([k,n,c])=>`<div class="hb"><span><i style="--c:${c}"></i>${n}</span><b>${H?'••••':peso(Math.round(by[k]))}</b><em><i style="width:${Math.min(by[k]/Math.max(inc,1),1)*100}%;--c:${c}"></i></em></div>`).join('')}
     <div class="hb tot"><span>Total that came in</span><b>${H?'••••':peso(Math.round(inc))}</b></div>`}
-function renderTrend(){const box=$('mTrend');if(!box)return;if(!DK.matches||!s.bank.length){box.innerHTML='';return}const H=hidden;
+function renderTrend(){const box=$('mTrend');if(!box)return;if(!DK.matches){box.innerHTML='';return}if(!s.bank.length){box.innerHTML=emptyGuide('Start with your accounts',['Add the account your pay goes into first.','Add your e-wallets and savings banks. Banks with many pockets can have sub-accounts.','Make savings goals and pick which accounts hold them. Progress then updates by itself.']);return}const H=hidden;
   const today=new Date(new Date().toDateString()),firstD=s.bank.reduce((m2,acc)=>{const h0=(acc.hist||[])[0];return h0&&(!m2||String(h0.d)<m2)?String(h0.d):m2},''),since=firstD?Math.round((today-T.parse(firstD))/864e5)+1:7,days=Math.max(7,Math.min(30,since)),pts=[];
   for(let k=days-1;k>=0;k--){const dd=new Date(today.getFullYear(),today.getMonth(),today.getDate()-k),d=iso(dd);let tot=0;s.bank.forEach(acc=>{const Hh=(acc.hist||[]).filter(e=>String(e.d)<=d);if(Hh.length){const v=num(Hh[Hh.length-1].bal);tot+=acc.cur==='USD'?v*num(s.usd):v}});pts.push([dd,tot])}
   const vs=pts.map(p=>p[1]),mx=Math.max(...vs,1),mn=Math.min(...vs),rg=mx-mn||1,ch=vs[vs.length-1]-vs[0];
@@ -3033,6 +3020,8 @@ function renderSetup(){const box=$('setupCard');if(!box)return;const S=setupStep
     <p class="note">Your data stays on this device. Export a backup from Settings once you're set up.</p>`}
 document.addEventListener('click',e=>{if(e.target.closest('#suHide')){persist('dc_bud_setup_hide',true);renderSetup();toast('Setup hidden',{label:'Show',fn:()=>{persist('dc_bud_setup_hide',false);renderSetup()}})}
   const su=e.target.closest('[data-su=pay]');if(su)setTimeout(()=>{const x=$('payType');x&&x.scrollIntoView({block:'center'})},80)});
+/* desktop empty states: a short guide instead of a big blank card */
+function emptyGuide(title,steps,btn,go){return `<div class="eg"><b>${title}</b><ol>${steps.map(s2=>`<li>${s2}</li>`).join('')}</ol>${btn?`<button type="button" class="btn sm" data-go="${go}">${btn}</button>`:''}</div>`}
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
