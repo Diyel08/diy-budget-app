@@ -3024,7 +3024,7 @@ function setupSteps(){return [
   ['net','Enter your net pay',num(s.net)>0,'plan'],
   ['acct','Add the account your pay goes into',s.bank.length>0,'wallet'],
   ['bill','Add your regular bills and debts',s.bills.length+s.loans.length>0,'plan:bills'],
-  ['goal','Create a savings goal',s.accts.length>0,'wallet']]}
+  ['goal','Create a savings goal',s.accts.length>0,'wallet:goals']]}
 function renderSetup(){const box=$('setupCard');if(!box)return;const S=setupSteps(),n=S.filter(x=>x[2]).length;
   if(n===S.length||store('dc_bud_setup_hide',false)){box.hidden=true;box.innerHTML='';return}box.hidden=false;
   box.innerHTML=`<div class="su-h"><div><b>Get started</b><small>${n} of ${S.length} done · you can skip any step</small></div><button type="button" class="su-x" id="suHide" aria-label="Hide setup">Hide</button></div>
