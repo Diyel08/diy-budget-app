@@ -1229,6 +1229,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   #aboutCard .dr span{color:var(--sub)}#aboutCard .dr b{font-weight:500;text-align:right}
 }
 @media(min-width:1100px){.plan-main{align-content:stretch!important}.plan-main>[data-pp=bills]>.list{display:flex;flex-direction:column}.plan-main>[data-pp=bills]>.list>.add{margin-top:auto}}
+#gLinks .also{font-size:11px;opacity:.6;font-weight:500}
+#gLinkNote{margin-top:8px}
+input[readonly]{opacity:.85}
 
 </style>
 </head>
@@ -1567,7 +1570,9 @@ function norm(src){src=src||{};const o=Object.assign(blank(),src);
   if(!Array.isArray(src.loans)){o.loans=[];const l=o.loan;if(l&&(parseFloat(l.amt)||0)>0)o.loans.push({n:'Loan',a:+l.amt||0,w:'Every payday',total:+l.total||0,paid:+l.paid||0})}
   /* who the app belongs to: a fresh copy (someone you shared the link with) starts blank; an existing save keeps its owner */
   if(!o.me||typeof o.me!=='object')o.me=((src.bank&&src.bank.length)||(src.log&&src.log.length)||parseFloat(src.net))?{name:'Diyelo Dulay',av:'di'}:{name:'',av:'init'};
-  delete o.loan;['bills','accts','bank','log','loans'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
+  delete o.loan;
+  try{(o.accts||[]).forEach(g=>{if(Array.isArray(g.links))return;const k=String(g.n||'').trim().toLowerCase();g.links=k?(o.bank||[]).filter(b=>String(b.role||'').trim().toLowerCase()===k).map(b=>({a:b.n})):[];if(g.links.length&&!g.acct)g.acct=g.links[0].a})}catch(_){}
+  ['bills','accts','bank','log','loans'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
   o.log.forEach(p=>{if(!Array.isArray(p.items))p.items=[]});
   /* accounts made before balance history existed get a starting line, so every account looks the same */
   const today=new Date(),td=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
@@ -1664,6 +1669,13 @@ function debtLeft(l){const t=num(l.total);return t>0?Math.max(t-num(l.paid),0):-
 const hasSubs=a=>Array.isArray(a.subs)&&a.subs.length>0;
 const acctBal=a=>hasSubs(a)?a.subs.reduce((x,u)=>x+num(u.bal),0):num(a.bal);
 const bankPHP=a=>a.cur==='USD'?acctBal(a)*num(s.usd):acctBal(a);
+/* goals can count real accounts: "Saved so far" = what's in the accounts you picked for it */
+function linkVal(l){const a=s.bank.find(b=>b.n===l.a);if(!a)return 0;const fx=a.cur==='USD'?num(s.usd):1;if(l.s&&hasSubs(a)){const u=a.subs.find(x=>x.n===l.s);return u?num(u.bal)*fx:0}return bankPHP(a)}
+const linksOf=g=>(Array.isArray(g&&g.links)?g.links:[]).filter(l=>s.bank.some(b=>b.n===l.a));
+const linkName=l=>l.s?l.a+' › '+l.s:l.a;
+const shortAcct=n=>String(n||'').replace(/\s*\(.*\)\s*/,'');
+function goalSaved(g){const L=linksOf(g);return L.length?L.reduce((x,l)=>x+linkVal(l),0):num(g.b)}
+function goalFrom(g){const L=linksOf(g);return L.map(l=>l.s?shortAcct(l.a)+' '+l.s:shortAcct(l.a)).join(' + ')}
 const money=(a,v)=>a.cur==='USD'?'$'+num(v).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):peso2(v);
 const bankTotal=()=>s.bank.reduce((x,a)=>x+bankPHP(a),0);
 const fmtDay=x=>{const d=T.parse(x);return d?dLong(d):'No date'};
@@ -1755,7 +1767,7 @@ function renderPdCard(){const c=$('pdCard');if(!c)return;const p=pdRec(false),{L
 }/* desktop home: accounts and goals at a glance (hidden on phones to keep Home short) */
 function renderHomeX(){const box=$('homeX');if(!box)return;const mask=v=>hidden?'••••••':v;
   const acc=s.bank.length?`<div class="sec-h"><h2>Accounts</h2><button class="lnk" type="button" data-go="wallet:accts">Manage</button></div><div class="list">${s.bank.map((a,i)=>`<button class="it" type="button" data-go="wallet:accts"><i class="ic" style="--c:#0066cc">${ICONS.bank}</i><span><b>${escapeHTML(a.n||'Untitled account')}</b><small>${escapeHTML(hasSubs(a)?a.subs.length+' sub-accounts':(a.role||(a.cur==='USD'?'Dollar account':'Peso account')))}</small></span><span class="val">${mask(money(a,acctBal(a)))}</span></button>`).join('')}</div>`:'';
-  const gl=s.accts.length?`<div class="sec-h"><h2>Goals</h2><button class="lnk" type="button" data-go="wallet:goals">Manage</button></div><div class="list">${s.accts.map(g=>{const pr=num(g.g)?Math.min(num(g.b)/num(g.g),1):0;return `<button class="it hg" type="button" data-go="wallet:goals"><span><b>${escapeHTML(g.n||'Untitled goal')}</b><small>${mask(peso(g.b))} of ${peso(g.g)}</small><i class="bar" style="--c:var(--green)"><i style="width:${pr*100}%"></i></i></span><span class="val">${Math.round(pr*100)}%</span></button>`}).join('')}</div>`:'';
+  const gl=s.accts.length?`<div class="sec-h"><h2>Goals</h2><button class="lnk" type="button" data-go="wallet:goals">Manage</button></div><div class="list">${s.accts.map(g=>{const pr=num(g.g)?Math.min(goalSaved(g)/num(g.g),1):0;return `<button class="it hg" type="button" data-go="wallet:goals"><span><b>${escapeHTML(g.n||'Untitled goal')}</b><small>${mask(peso(goalSaved(g)))} of ${peso(g.g)}</small><i class="bar" style="--c:var(--green)"><i style="width:${pr*100}%"></i></i></span><span class="val">${Math.round(pr*100)}%</span></button>`}).join('')}</div>`:'';
   const dt=s.loans.length?`<div class="sec-h"><h2>Debts</h2><button class="lnk" type="button" data-go="bills">Manage</button></div><div class="list">${s.loans.map(l=>{const t=num(l.total),pr=t?Math.min(num(l.paid)/t,1):0,i=debtInfo(l);return `<button class="it hg" type="button" data-go="bills"><span><b>${escapeHTML(l.n||'Debt')}</b><small>${i?mask(peso(Math.round(i.amt)))+' left · done '+i.last.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'Paid off ✓'}</small><i class="bar" style="--c:var(--yellow)"><i style="width:${pr*100}%"></i></i></span><span class="val">${t?Math.round(pr*100)+'%':''}</span></button>`}).join('')}</div>`:'';
   box.innerHTML=acc+gl+dt;box.hidden=!(acc||gl||dt);box.style.setProperty('--hxc',[acc,gl,dt].filter(Boolean).length||1)}
 $('legend').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(!b)return;{const g=segments(),tot=['bills','loan','save','wants','main'].reduce((a,k)=>a+g[k],0)||1;glassTing(g[b.dataset.seg]/tot)}focusSeg=focusSeg===b.dataset.seg?null:b.dataset.seg;segTap();renderHome()});
@@ -1881,7 +1893,7 @@ function billRows(){
 
 function debtRows(r){const CIR=2*Math.PI*16;
   $('debts').innerHTML=s.loans.map((l,i)=>{const t=num(l.total),pd=Math.min(num(l.paid),t||Infinity),left=debtLeft(l),pr=t?pd/t:0;
-    const sub=peso(l.a)+' · '+escapeHTML(wLabel(l.w))+(t?' · '+(left?left+' left':'done'):'');
+    const trk=trFor(l.n),nx=trk&&T.info(trk).next,sub=peso(l.a)+' · '+escapeHTML(wLabel(l.w))+(t?' · '+(left?left+' left':'done'):'')+(nx?' · next '+dShort(nx.d):'');
     return `<button class="it" type="button" data-ed="${i}"><span class="gring" style="--c:${DEBTC}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" stroke-dasharray="${CIR}" stroke-dashoffset="${CIR*(1-pr)}"/></svg><b>${t?Math.round(pr*100)+'%':'∞'}</b></span><span><b>${escapeHTML(l.n||'Untitled debt')}</b><small>${sub}</small></span><span class="val">${peso(r.loans[i])}</span><i class="chev"></i></button>`}).join('')
     +'<button class="it add" type="button" id="addDebt">+ Add debt</button>';
 }
@@ -1914,8 +1926,8 @@ $('bdOpen').addEventListener('click',()=>openSheet('bdSheet'));
 function wallet(w){if(w==='pay'){show('bills');return}if(w==='goals')setTimeout(()=>{const g=$('goals');g&&g.scrollIntoView({behavior:'smooth',block:'center'})},80)}
 function renderWallet(){
   const r=calc(s.payday),CIR=2*Math.PI*16;
-  $('goals').innerHTML=s.accts.map((a,i)=>{const g=num(a.g),b=num(a.b),pr=g?Math.min(b/g,1):0,k=r.parts[a.k]||0,need=Math.max(g-b,0),c=C.acc[a.k]||'var(--sub)';
-    const sub=g?peso(b)+' of '+peso(g)+(need===0?' · reached':k>0?' · ~'+Math.ceil(need/k)+' paydays':''):'Set a goal amount';
+  $('goals').innerHTML=s.accts.map((a,i)=>{const g=num(a.g),b=goalSaved(a),pr=g?Math.min(b/g,1):0,k=r.parts[a.k]||0,need=Math.max(g-b,0),c=C.acc[a.k]||'var(--sub)';
+    const fr=goalFrom(a),sub=(g?peso(b)+' of '+peso(g)+(need===0?' · reached':k>0?' · ~'+Math.ceil(need/k)+' paydays':''):'Set a goal amount')+(fr?' · '+fr:'');
     return `<button class="it" type="button" data-eg="${i}"><span class="gring" style="--c:${c}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" stroke-dasharray="${CIR}" stroke-dashoffset="${CIR*(1-pr)}"/></svg><b>${Math.round(pr*100)}%</b></span><span><b>${escapeHTML(a.n||'Untitled goal')}</b><small>${sub}</small></span><span class="val">${a.k>=0&&a.k<=2?num(s.pct[a.k])+'%':'—'}<small>of extra</small></span><i class="chev"></i></button>`}).join('')
     +'<button class="it add" type="button" id="addGoal">+ Add savings goal</button>';
   renderBank();try{renderAlloc();renderTrend()}catch(e){console.error(e)}
@@ -1928,7 +1940,7 @@ function walletSubSet(){const n=(k,x)=>x+' '+k+(x===1?'':'s');
 function renderBank(){
   const tot=bankTotal(),usd=s.bank.filter(a=>a.cur==='USD'),miss=usd.length&&!num(s.usd);
   $('aSum').innerHTML=`<div><span>Total</span><b>${hidden?'••••••':peso(Math.round(tot))}</b></div><div><span>Accounts</span><b>${s.bank.length}</b></div><div><span>Updated</span><b>${s.balAt?dShort(T.parse(s.balAt)):'—'}</b></div>`;
-  $('bankList').innerHTML=s.bank.map((a,i)=>`<button class="it" type="button" data-ea="${i}"><i class="ic" style="--c:#0066cc">${ICONS.bank}</i><span><b>${escapeHTML(a.n||'Untitled account')}</b><small>${escapeHTML([hasSubs(a)?a.subs.length+' sub-account'+(a.subs.length===1?'':'s'):'',a.role||(hasSubs(a)?'':a.cur==='USD'?'Dollar account':'Peso account')].filter(Boolean).join(' · '))}</small></span><span class="val">${money(a,acctBal(a))}${a.cur==='USD'?'<small>'+(num(s.usd)?'≈ '+peso(bankPHP(a)):'set rate')+'</small>':''}</span><i class="chev"></i></button>`).join('')
+  $('bankList').innerHTML=s.bank.map((a,i)=>`<button class="it" type="button" data-ea="${i}"><i class="ic" style="--c:#0066cc">${ICONS.bank}</i><span><b>${escapeHTML(a.n||'Untitled account')}</b><small>${escapeHTML([hasSubs(a)?a.subs.length+' sub-account'+(a.subs.length===1?'':'s'):'',(()=>{const G=s.accts.filter(g=>linksOf(g).some(l=>l.a===a.n)).map(g=>g.n);return G.length?'For '+G.join(', '):''})()||a.role||(hasSubs(a)?'':a.cur==='USD'?'Dollar account':'Peso account')].filter(Boolean).join(' · '))}</small></span><span class="val">${money(a,acctBal(a))}${a.cur==='USD'?'<small>'+(num(s.usd)?'≈ '+peso(bankPHP(a)):'set rate')+'</small>':''}</span><i class="chev"></i></button>`).join('')
     +'<button class="it add" type="button" id="addAcct">+ Add account</button>';
   const u=$('usdRate');if(document.activeElement!==u)u.value=num(s.usd)||'';$('fxBox').hidden=!usd.length;fxNote();
   if(miss)$('aSum').lastElementChild.className='bad';
@@ -1982,11 +1994,11 @@ function editGoal(i,isNew){
   ed={type:'goal',i,isNew};const a=s.accts[i];
   $('editTitle').textContent=isNew?'New savings goal':'Edit goal';
   $('editBody').innerHTML=`<label class="fld"><span>Name</span><div class="in"><input data-eg-f="n" value="${escapeHTML(a.n)}" placeholder="e.g. Emergency fund" enterkeyhint="next"></div></label>
-    <div class="g2" style="margin-top:12px"><label class="fld"><span>Saved so far</span><div class="in"><i>₱</i><input type="text" inputmode="decimal" autocomplete="off" min="0" step="0.01" data-eg-f="b" value="${a.b||''}" placeholder="0"></div></label>
+    <div class="g2" style="margin-top:12px"><label class="fld"><span id="gSavedL">${linksOf(a).length?'Saved so far · from accounts':'Saved so far'}</span><div class="in"><i>₱</i><input type="text" inputmode="decimal" autocomplete="off" min="0" step="0.01" data-eg-f="b" id="gSaved" value="${linksOf(a).length?r2(goalSaved(a)):(a.b||'')}" placeholder="0" ${linksOf(a).length?'readonly':''}></div></label>
     <label class="fld"><span>Goal</span><div class="in"><i>₱</i><input type="text" inputmode="decimal" autocomplete="off" min="0" step="0.01" data-eg-f="g" value="${a.g||''}" placeholder="0"></div></label></div>
     <p class="cap">Gets from the extra each payday</p><div class="chips" id="kChips">${[0,1,2].map(k=>`<button type="button" data-kk="${k}" class="${a.k===k?'on':''}">Split ${k+1} · ${num(s.pct[k])}%</button>`).join('')}<button type="button" data-kk="-1" class="${a.k<0||a.k>2?'on':''}">None</button></div>
     <p class="note">Change the percentages in Plan › Split.</p>
-    ${s.bank.length?`<p class="cap">Kept in (where payday savings for this goal go)</p><div class="chips sm" id="gAcct"><button type="button" data-ga="" class="${a.acct?'':'on'}">Auto</button>${s.bank.flatMap(b=>hasSubs(b)?b.subs.map(u=>`<button type="button" data-ga="${escapeHTML(b.n)}" data-gs="${escapeHTML(u.n||'')}" class="${a.acct===b.n&&a.sub===u.n?'on':''}">${escapeHTML(refLabel(refOf(b.n,u.n)))}</button>`):[`<button type="button" data-ga="${escapeHTML(b.n)}" class="${a.acct===b.n?'on':''}">${escapeHTML(refLabel(refOf(b.n,null)))}</button>`]).join('')}</div>`:''}
+    ${s.bank.length?gLinksHTML(a):''}
     <button class="del" type="button" id="edDel">${isNew?'Cancel':'Delete goal'}</button>`;
   openSheet('editSheet');
 }
@@ -2010,7 +2022,8 @@ function updDebtSheet(){const l=s.loans[ed.i],t=num(l.total),pd=num(l.paid),left
   $('dHint').textContent=wHint(l.w);$('dBar').style.width=(t?Math.min(pd/t,1)*100:0)+'%';
   $('dNote').textContent=!t?'No end set. Enter the total number of payments to see how many are left.':left?pd+' of '+t+' paid · '+left+' left · '+peso2(Math.max(left*num(l.a)-num(l.cr),0))+' to go':'Paid off. It is no longer deducted from your pay.';
   $('dPlus').disabled=t>0&&!left;$('dMinus').disabled=!pd;
-  const p=$('editBody').querySelector('[data-ed-f=paid]');if(p&&document.activeElement!==p)p.value=pd||''}
+  const p=$('editBody').querySelector('[data-ed-f=paid]');if(p&&document.activeElement!==p)p.value=pd||'';
+  const tr=trFor(l.n);if(p)p.readOnly=!!tr;if(tr)$('dNote').textContent+=' · Synced with the '+tr.name+' due-date tracker'}
 /* balance history: one line each time a balance is saved, a deposit or a withdrawal */
 function recBal(a,note,d,amt){d=d||iso(new Date());a.hist=Array.isArray(a.hist)?a.hist:[];const b=r2(acctBal(a)),last=a.hist[a.hist.length-1];
   if(!a.hist.length)note='Starting balance';
@@ -2058,7 +2071,7 @@ function reAcct(all){const sh=$('editSheet').querySelector('.sh'),y=sh.scrollTop
 /* a typed balance is saved to history when you leave the box */
 $('editBody').addEventListener('change',e=>{if(!ed||ed.type!=='acct')return;const el=e.target;if(el.dataset.eaF==='bal'||el.dataset.subB!==undefined){recBal(s.bank[ed.i],'Updated');save();const hb=$('aHist');if(hb)hb.innerHTML=histRows(s.bank[ed.i])}});
 $('editBody').addEventListener('input',e=>{const el=e.target;if(!ed)return;
-  if(el.dataset.edF){const f=el.dataset.edF;s.loans[ed.i][f]=f==='n'?el.value:num(el.value);updDebtSheet();changed();return}
+  if(el.dataset.edF){const f=el.dataset.edF;s.loans[ed.i][f]=f==='n'?el.value:num(el.value);{const tr=f!=='n'&&trFor(s.loans[ed.i].n);if(tr){if(f==='a')tr.amount=num(el.value);if(f==='total')tr.periods=num(el.value)||null;persist(TKEY,ts)}}updDebtSheet();changed();return}
   if(el.dataset.hwhy!==undefined){const a=s.bank[ed.i],e2=a.hist&&a.hist[+el.dataset.hwhy];if(e2){e2.why=el.value.trim();save()}return}
   if(el.dataset.subN!==undefined||el.dataset.subB!==undefined){const a=s.bank[ed.i],j=+(el.dataset.subN??el.dataset.subB);if(!a.subs[j])return;
     if(el.dataset.subN!==undefined){a.subs[j].n=el.value;const ch=$('editBody').querySelector('[data-msub="'+j+'"]');if(ch)ch.textContent=el.value||'Sub '+(j+1)}else{a.subs[j].bal=num(el.value);s.balAt=iso(new Date());const t=$('aTot');if(t)t.textContent=money(a,acctBal(a))}changed();return}
@@ -2089,7 +2102,7 @@ $('editBody').addEventListener('click',e=>{if(!ed)return;const w=e.target.closes
   else if(e.target.closest('[data-sub-x]')){const a=s.bank[ed.i],j=+e.target.closest('[data-sub-x]').dataset.subX,u=a.subs[j];
     const go=()=>{a.subs.splice(j,1);if(!a.subs.length){delete a.subs}changed();reAcct()};
     if(!u.n&&!num(u.bal))go();else ask('Remove '+(u.n||'this sub-account')+'?','Its balance will be taken out of the total.','Remove').then(ok=>{if(ok)go()})}
-  else if(e.target.closest('#dPlus')||e.target.closest('#dMinus')){const l=s.loans[ed.i],up=!!e.target.closest('#dPlus');l.paid=Math.max(0,num(l.paid)+(up?1:-1));if(num(l.total))l.paid=Math.min(l.paid,num(l.total));updDebtSheet();changed();if(up)toast(debtLeft(l)===0?'Paid off. Nice work!':'Marked one payment')}
+  else if(e.target.closest('#dPlus')||e.target.closest('#dMinus')){const l=s.loans[ed.i],up=!!e.target.closest('#dPlus');if(trMark(l,up)){loanSync();updDebtSheet();changed();return}l.paid=Math.max(0,num(l.paid)+(up?1:-1));if(num(l.total))l.paid=Math.min(l.paid,num(l.total));updDebtSheet();changed();if(up)toast(debtLeft(l)===0?'Paid off. Nice work!':'Marked one payment')}
   else if(w){s.bills[ed.i].w=w.dataset.when;$('whenChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===w));updBillSheet();changed()}
   else if(k){const v=parseInt(k.dataset.kk,10);s.accts[ed.i].k=v;$('kChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===k));splitRows();changed()}
   else if(e.target.closest('#edDel')){const isNew=ed.isNew,t=ed.type,list=LISTS[t](),n=list[ed.i].n,nm=NAMES[t];
@@ -2259,7 +2272,8 @@ function tSaveForm(){const id=tv.id,old=id?tget(id):null;
   if(per!==null&&!(per>0))return err('Number of payments must be more than 0, or leave it empty.');
   if(freq==='twice'&&(d1<1||d1>31||d2<1||d2>31||d1===d2))return err('Enter two different paydays between 1 and 31.');
   const obj=Object.assign(old||{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),type:'fixed',targetTotal:0,bank:'',notes:'',customPerMonth:1,payments:{},paid:{}},{name,category:chipVal('fCat')||'Other',frequency:freq||'monthly',start,amount:(old&&old.type==='flexible')?0:amount,periods:per,day1:d1,day2:d2,method:chipVal('fMeth')});
-  if(!old)ts.trackers.push(tnorm(obj));ts.demo=false;tsave();toast(old?'Tracker updated':'Tracker added');tFilter='open';tDetail(obj.id)}
+  if(old&&window._trkRename&&window._trkRename.v&&nmKey(window._trkRename.v)!==nmKey(name)){renameItem(window._trkRename.v,name,obj);save()}window._trkRename=null;
+  if(!old)ts.trackers.push(tnorm(obj));ts.demo=false;try{loanSync()}catch(_){}tsave();toast(old?'Tracker updated':'Tracker added');tFilter='open';tDetail(obj.id)}
 function setPaid(t,key,on){const req=T.req(t),e=T.ents(t,key).slice(),g=T.got(t,key);
   if(on){if(req>g){const p=T.list(t).find(x=>x.key===key),td=new Date();e.push({date:iso(p&&p.d<=td?p.d:td),amount:req-g,paidTo:t.name,ref:'',method:t.method||'',notes:'',auto:true});t.payments[key]=e}t.paid[key]=true}
   else{const clear=()=>{delete t.payments[key];delete t.paid[key];tsave();return true};
@@ -2511,8 +2525,8 @@ function meData(){const now=new Date(),next=paydaysFrom(now,1)[0],days=Math.roun
   const worth=s.bank.length?bankTotal():s.accts.reduce((a,g)=>a+num(g.b),0);
   /* emergency fund: money in accounts marked "Emergency fund" counts automatically; otherwise the goal's saved amount */
   const ef=s.accts.find(g=>/emerg/i.test(g.n||''))||s.accts[0]||null,efAc=s.bank.filter(a=>/emerg/i.test(a.role||'')||/emerg/i.test(a.n||''));
-  const efSaved=efAc.length?efAc.reduce((x,a)=>x+bankPHP(a),0):ef?num(ef.b):0,efp=ef&&num(ef.g)?Math.min(efSaved/num(ef.g),1):0;
-  const efFrom=efAc.length?efAc.map(a=>String(a.n||'').replace(/\s*\(.*\)\s*/,'')).join(' + '):'';
+  const efL=ef&&linksOf(ef).length,efSaved=efL?goalSaved(ef):efAc.length?efAc.reduce((x,a)=>x+bankPHP(a),0):ef?num(ef.b):0,efp=ef&&num(ef.g)?Math.min(efSaved/num(ef.g),1):0;
+  const efFrom=efL?goalFrom(ef):efAc.length?efAc.map(a=>String(a.n||'').replace(/\s*\(.*\)\s*/,'')).join(' + '):'';
   let dAmt=0,dLast=null,anyDone=false;s.loans.forEach(l=>{if(num(l.total)&&debtLeft(l)===0)anyDone=true;const i=debtInfo(l);if(i){dAmt+=i.amt;if(!dLast||i.last>dLast)dLast=i.last}});
   const L=sortedLog(),last=L[0],lt=last?lTot(last):null,rate=lt&&lt.inc>0?(lt.by['Savings']||0)/lt.inc:null;
   return {next,days,worth,ef,efp,efSaved,efFrom,dAmt,dLast,anyDone,last,rate}}
@@ -2786,7 +2800,7 @@ function trackSync(){if(!ts||!Array.isArray(ts.trackers)||!ts.trackers.length)re
   /* untick in the checklist → the tracker goes back to unpaid */
   ts.trackers.forEach(tr=>Object.keys(tr.payments||{}).forEach(k=>{const E=tr.payments[k];if(!Array.isArray(E)||!E.some(e=>e.src&&!live.has(e.src)))return;
     const keep=E.filter(e=>!(e.src&&!live.has(e.src)));if(keep.length)tr.payments[k]=keep;else{delete tr.payments[k];delete tr.paid[k]}ch=true}));
-  if(ch)persist(TKEY,ts);return ch}
+  if(ch)persist(TKEY,ts);try{loanSync()}catch(_){}return ch}
 /* ========== EXTRA PAYMENT on a debt's principal (any amount) ========== */
 let xp={mode:'short',from:null};
 function xpHTML(l){const pr=payRef();xp={mode:'short',from:pr?[s.bank[pr.i].n,pr.sj!=null&&hasSubs(s.bank[pr.i])?s.bank[pr.i].subs[pr.sj].n:'']:null};
@@ -2853,6 +2867,57 @@ function renderTrend(){const box=$('mTrend');if(!box)return;if(!DK.matches||!s.b
 function renderAbout(){const box=$('aboutCard');if(!box)return;let kb=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dc_bud/.test(k))kb+=(localStorage.getItem(k)||'').length}}catch(_){}
   const lb=store('dc_bud_lastbk',null),rows=[['Pay schedule',payDesc()],['Next payday',dLong(paydaysFrom(new Date(),1)[0])],['Data size',(kb/1024).toFixed(1)+' KB of about 5 MB'],['Last backup',lb?dShort(new Date(lb)):'Never'],['Works offline','Yes, after the first visit']];
   box.innerHTML=rows.map(([a,b])=>`<div class="dr"><span>${a}</span><b>${escapeHTML(b)}</b></div>`).join('')}
+/* ---- goal ⇄ accounts picker ---- */
+function gLinksHTML(g){const L=linksOf(g),has=(a,sb)=>L.some(l=>l.a===a&&(l.s||null)===(sb||null)),used=(a,sb)=>s.accts.filter(x=>x!==g&&linksOf(x).some(l=>l.a===a&&(!l.s||!sb||l.s===sb))).map(x=>x.n);
+  const chip=(a,sb,lbl)=>{const u=used(a,sb);return `<button type="button" data-gl="${escapeHTML(a)}" data-gls="${escapeHTML(sb||'')}" class="${has(a,sb)?'on':''}">${escapeHTML(lbl)}${u.length?` <small class="also">· ${escapeHTML(u[0])}</small>`:''}</button>`};
+  return `<p class="cap">Accounts for this goal</p><p class="note" style="margin:-4px 4px 8px">Pick every account that holds this goal's money. Their balances add up to "Saved so far".</p>
+    <div class="chips sm" id="gLinks">${s.bank.map(b=>hasSubs(b)?chip(b.n,'',shortAcct(b.n)+' · all')+b.subs.filter(u=>u.n).map(u=>chip(b.n,u.n,shortAcct(b.n)+' › '+u.n)).join(''):chip(b.n,'',shortAcct(b.n))).join('')}</div>
+    <p class="note" id="gLinkNote">${gLinkNote(g)}</p>`}
+function gLinkNote(g){const L=linksOf(g);if(!L.length)return 'No accounts picked: type "Saved so far" yourself.';const m=L[0];
+  return escapeHTML(L.length+' account'+(L.length>1?'s':'')+' · '+peso2(goalSaved(g))+' in total. Payday savings for this goal go to '+(m.s?shortAcct(m.a)+' › '+m.s:shortAcct(m.a))+' (the first one you picked).')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gl]');if(!b||!ed||ed.type!=='goal')return;const g=s.accts[ed.i];g.links=linksOf(g);
+  const a=b.dataset.gl,sb=b.dataset.gls||null,ix=g.links.findIndex(l=>l.a===a&&(l.s||null)===sb);
+  if(ix>=0)g.links.splice(ix,1);else{if(!sb)g.links=g.links.filter(l=>l.a!==a);else g.links=g.links.filter(l=>!(l.a===a&&!l.s));g.links.push(sb?{a,s:sb}:{a})}
+  const m=g.links[0];g.acct=m?m.a:null;g.sub=m&&m.s?m.s:null;
+  $('gLinks').outerHTML=gLinksHTML(g).match(/<div class="chips sm" id="gLinks">[\s\S]*?<\/div>/)[0];$('gLinkNote').innerHTML=gLinkNote(g);
+  const inp=$('gSaved');if(inp){const on=!!g.links.length;inp.readOnly=on;if(on)inp.value=r2(goalSaved(g));$('gSavedL').textContent=on?'Saved so far · from accounts':'Saved so far'}
+  changed()});
+/* ========== INTERLINK: one change flows everywhere ========== */
+const trFor=n=>ts&&Array.isArray(ts.trackers)?ts.trackers.find(k=>nmKey(k.name)===nmKey(n)):null;
+/* rename an account → goals, pay account, payday entries all follow */
+function renameAcct(o,n){if(!o||!n||o===n)return;
+  s.accts.forEach(g=>{(g.links||[]).forEach(l=>{if(l.a===o)l.a=n});if(g.acct===o)g.acct=n});
+  if(s.payAcct&&s.payAcct.a===o)s.payAcct.a=n;
+  s.log.forEach(p=>p.items.forEach(x=>['acct','mvAc'].forEach(k=>{const v=String(x[k]||'');if(v===o)x[k]=n;else if(v.startsWith(o+' › '))x[k]=n+v.slice(o.length)})))}
+function renameSub(a,o,n){if(!o||!n||o===n)return;const L=a+' › '+o;
+  s.accts.forEach(g=>{(g.links||[]).forEach(l=>{if(l.a===a&&l.s===o)l.s=n});if(g.acct===a&&g.sub===o)g.sub=n});
+  if(s.payAcct&&s.payAcct.a===a&&s.payAcct.sub===o)s.payAcct.sub=n;
+  s.log.forEach(p=>p.items.forEach(x=>['acct','mvAc'].forEach(k=>{if(x[k]===L)x[k]=a+' › '+n})))}
+/* rename a debt, bill or tracker → the others with the same name and the payday entries follow */
+function renameItem(o,n,skip){if(!o||!n||nmKey(o)===nmKey(n))return;const K=nmKey(o);
+  s.loans.forEach(l=>{if(l!==skip&&nmKey(l.n)===K)l.n=n});s.bills.forEach(b=>{if(b!==skip&&nmKey(b.n)===K)b.n=n});
+  (ts.trackers||[]).forEach(k=>{if(k!==skip&&nmKey(k.name)===K)k.name=n});
+  s.log.forEach(p=>p.items.forEach(x=>{if(nmKey(x.n)===K)x.n=n}));persist(TKEY,ts)}
+let rnOld=null;
+document.addEventListener('focusin',e=>{const el=e.target;if(!el.matches)return;
+  if(el.matches('[data-ea-f=n]')&&ed)rnOld={k:'acct',v:s.bank[ed.i].n};
+  else if(el.matches('[data-sub-n]')&&ed){const u=s.bank[ed.i].subs[+el.dataset.subN];rnOld={k:'sub',a:s.bank[ed.i].n,v:u&&u.n}}
+  else if(el.matches('[data-ed-f=n]')&&ed)rnOld={k:'item',v:s.loans[ed.i].n,obj:s.loans[ed.i]};
+  else if(el.matches('[data-eb-f=n]')&&ed)rnOld={k:'item',v:s.bills[ed.i].n,obj:s.bills[ed.i]};
+  else if(el.id==='fName')rnOld={k:'trk',v:el.value}});
+document.addEventListener('change',e=>{const el=e.target;if(!rnOld||!el.matches)return;const r=rnOld;rnOld=null;
+  if(r.k==='acct'&&el.matches('[data-ea-f=n]'))renameAcct(r.v,el.value);
+  else if(r.k==='sub'&&el.matches('[data-sub-n]'))renameSub(r.a,r.v,el.value);
+  else if(r.k==='item'&&(el.matches('[data-ed-f=n]')||el.matches('[data-eb-f=n]')))renameItem(r.v,el.value,r.obj);
+  else if(r.k==='trk'&&el.id==='fName'){r.newName=el.value.trim();window._trkRename=r;return}
+  else return;save()},true);
+/* debts ⇄ due-date trackers: the tracker keeps the detailed record, the debt follows its count */
+function loanSync(){let ch=false;s.loans.forEach(l=>{const tr=trFor(l.n);if(!tr)return;const i=T.info(tr);
+  if(num(l.paid)!==i.paid){l.paid=i.paid;ch=true}if(num(tr.periods)>0&&num(l.total)!==num(tr.periods)){l.total=num(tr.periods);ch=true}});if(ch)save();return ch}
+function trMark(l,up){const tr=trFor(l.n);if(!tr)return false;tr.payments=tr.payments||{};tr.paid=tr.paid||{};
+  if(up){const q=T.list(tr).find(x=>!T.paid(tr,x.key));if(!q)return true;tr.payments[q.key]=[...T.ents(tr,q.key),{date:iso(new Date()),amount:num(l.a),paidTo:tr.name,ref:'',method:tr.method||'',notes:'Marked in Debts',auto:true}];tr.paid[q.key]=true}
+  else{const q=T.list(tr).filter(x=>T.paid(tr,x.key)&&!T.ents(tr,x.key).some(e=>e.src)).pop();if(!q){toast('That payment came from the Payday checklist. Untick it there.');return true}delete tr.payments[q.key];delete tr.paid[q.key]}
+  persist(TKEY,ts);return true}
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
