@@ -1233,6 +1233,54 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 #gLinkNote{margin-top:8px}
 input[readonly]{opacity:.85}
 
+/* ===== Accessibility pass: readable contrast, clear focus, calmer motion ===== */
+html[data-theme=light]{--sub:#5c5c61;--green:#157a3e;--mint:#157a3e}
+.foot,.tb-foot{color:var(--sub)!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:inherit}
+.ic[style*="ffb547"],.ic[style*="FFB547"],.ic[style*="98ff98"]{color:#1d1d1f!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Tablet (700–899px): use the width instead of a narrow phone column ===== */
+@media(min-width:700px) and (max-width:899px){
+  .scr{width:100%;padding:0 28px}
+  .pg[data-pg=home].on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
+  .home-l .ring-wrap{width:100%;max-width:320px}
+  .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+  .cols2 .c2h{margin-top:0!important}.cols2 .col>.sec-h:first-child{margin-top:0}
+  .pg[data-pg=settings] .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}
+  .pg[data-pg=settings] .set .foot{grid-column:1/-1}
+  .plan-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:0 20px;align-items:start}
+  .plan-side{order:2;position:sticky;top:16px}.plan-main{order:1}
+  #pyTop{max-width:520px}
+}
+.pay .ic{color:#1d1d1f!important}
+html[data-theme=light] .bk-last.warn{color:#8a5700}
+html[data-theme=light] .bad,html[data-theme=light] .s-back .it b[style*="ff"],html[data-theme=light] #bdReset b{color:#c4312b!important}
+/* ===== cross-device polish ===== */
+/* phone tab bar: short labels under the icons */
+@media(max-width:899px){
+  :root{--tab-h:66px}
+  .tabbar button[data-tab]{flex-direction:column;gap:2px;height:54px}
+  .tabbar button[data-tab] svg{width:22px;height:22px}
+  .tabbar button[data-tab]::after{content:attr(aria-label);font:600 10px/1 var(--sf);letter-spacing:.1px}
+  .tabbar.mini button[data-tab]::after{opacity:0}
+}
+/* backup reminder dot */
+.needbk [data-tab=settings],.needbk #meBtn,.needbk #meBtn2 .av{position:relative}
+.needbk [data-tab=settings]::before,.needbk #meBtn::before{content:"";position:absolute;top:8px;right:10px;width:8px;height:8px;border-radius:50%;background:#ffb547;box-shadow:0 0 0 2px var(--bg)}
+.needbk #meBtn::before{top:0;right:0;z-index:2}
+/* stays-in-main-account goes red when over-allocated */
+#sumStay.neg{color:#ff6f61}
+html[data-theme=light] #sumStay.neg{color:#c4312b}
+/* Add New grouped */
+#addSheet .add-cap{margin:14px 6px 6px}
+#addSheet .add-cap:first-of-type{margin-top:2px}
+#addSheet .list+.add-cap{margin-top:16px}
+/* one-time gesture tip (phones) */
+.gtip{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:rgba(0,102,204,.14);color:var(--ink);font-size:13px;line-height:1.35}
+.gtip span{flex:1}.gtip b{font-weight:600}
+.gtip button{flex:none;padding:6px 12px;border-radius:999px;background:#0066cc;color:#fff;font:600 12px var(--sf);min-height:32px}
+
 </style>
 </head>
 <body>
@@ -1453,14 +1501,18 @@ input[readonly]{opacity:.85}
 <div class="sheet" id="addSheet" aria-hidden="true">
   <div class="sh" role="dialog" aria-modal="true" aria-label="Add new">
     <div class="sh-top"><div class="grab" aria-hidden="true"></div><div class="sh-h"><h3>Add New</h3></div></div>
+    <p class="cap add-cap">Plan your paydays</p>
     <div class="list">
       <button class="it" type="button" data-add="bill"><i class="ic" style="--c:var(--pink)" data-icon="bill"></i><span><b>Bill</b><small>Rent, internet, fare, groceries</small></span><i class="chev"></i></button>
-      <button class="it" type="button" data-add="goal"><i class="ic" style="--c:var(--green)" data-icon="target"></i><span><b>Savings goal</b><small>A fund with a target amount</small></span><i class="chev"></i></button>
-      <button class="it" type="button" data-add="payday"><i class="ic" style="--c:var(--blue);color:#fff" data-icon="log"></i><span><b>Payday checklist</b><small>Check off transfers and bills as you do them</small></span><i class="chev"></i></button>
       <button class="it" type="button" data-add="debt"><i class="ic" style="--c:var(--yellow)" data-icon="card"></i><span><b>Debt</b><small>Coop loan, phone loan, deducted each payday</small></span><i class="chev"></i></button>
+      <button class="it" type="button" data-add="goal"><i class="ic" style="--c:var(--green)" data-icon="target"></i><span><b>Savings goal</b><small>A fund with a target amount</small></span><i class="chev"></i></button>
+    </div>
+    <p class="cap add-cap">Track your money</p>
+    <div class="list">
       <button class="it" type="button" data-add="acct"><i class="ic" style="--c:#0066cc" data-icon="bank"></i><span><b>Account</b><small>A bank or e-wallet and its balance</small></span><i class="chev"></i></button>
       <button class="it" type="button" data-add="tracker"><i class="ic" style="--c:var(--yellow)" data-icon="card"></i><span><b>Payment tracker</b><small>Loans, installments, contributions</small></span><i class="chev"></i></button>
-    </div>
+      <button class="it" type="button" data-add="payday"><i class="ic" style="--c:var(--blue);color:#fff" data-icon="log"></i><span><b>Payday checklist</b><small>Check off transfers and bills as you do them</small></span><i class="chev"></i></button>
+</div>
     <button class="cancel" type="button" data-close>Cancel</button>
   </div>
 </div>
@@ -1476,7 +1528,7 @@ input[readonly]{opacity:.85}
 <!-- Payment tracker sheet (detail, period, add/edit) -->
 <div class="sheet" id="tSheet" aria-hidden="true">
   <div class="sh" role="dialog" aria-modal="true" aria-labelledby="tTitle">
-    <div class="sh-top"><div class="grab" aria-hidden="true"></div><div class="sh-nav"><button class="lnk" type="button" id="tBack"></button><h3 id="tTitle"></h3><button class="lnk" type="button" id="tAct"></button></div></div>
+    <div class="sh-top"><div class="grab" aria-hidden="true"></div><div class="sh-nav"><button class="lnk" type="button" id="tBack" aria-label="Back"></button><h3 id="tTitle"></h3><button class="lnk" type="button" id="tAct"></button></div></div>
     <div id="tBody"></div>
   </div>
 </div>
@@ -1484,7 +1536,7 @@ input[readonly]{opacity:.85}
 <!-- Payday log sheet (payday detail, entry edit) -->
 <div class="sheet" id="lSheet" aria-hidden="true">
   <div class="sh" role="dialog" aria-modal="true" aria-labelledby="lTitle">
-    <div class="sh-top"><div class="grab" aria-hidden="true"></div><div class="sh-nav"><button class="lnk" type="button" id="lBack"></button><h3 id="lTitle"></h3><button class="lnk" type="button" id="lAct"></button></div></div>
+    <div class="sh-top"><div class="grab" aria-hidden="true"></div><div class="sh-nav"><button class="lnk" type="button" id="lBack" aria-label="Back"></button><h3 id="lTitle"></h3><button class="lnk" type="button" id="lAct"></button></div></div>
     <div id="lBody"></div>
   </div>
 </div>
@@ -1688,7 +1740,7 @@ function show(tab){
   if(tab==='plan'||tab==='log'){pyPane(tab==='plan'?'plan':'hist');tab='payday'}
   pages.forEach(p=>p.classList.toggle('on',p.dataset.pg===tab));
   document.querySelectorAll('#tabbar button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
-  window.scrollTo(0,0);render();
+  window.scrollTo(0,0);render();setTimeout(()=>{try{gestureTip(tab)}catch(_){}},0);
 }
 function segSet(box,attr,val){box.querySelectorAll('button[data-'+attr+']').forEach(b=>{const on=b.dataset[attr]===val;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
 $('tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)show(b.dataset.tab)});
@@ -1910,7 +1962,7 @@ function breakdown(r){
 function renderPlan(){
   const r=calc(s.payday);
   segSet($('pdSeg'),'v',s.payday);{const P=pay(),bs=$('pdSeg').querySelectorAll('button');if(bs.length===2){bs[0].textContent=ord(Math.min(P.d1,P.d2));bs[1].textContent=Math.max(P.d1,P.d2)>=31?'End':ord(Math.max(P.d1,P.d2))}}
-  $('sumStay').textContent=peso2(r.stay);$('sumBills').textContent=peso(r.sub);$('sumLoan').textContent=peso(r.loan);$('sumSave').textContent=peso(r.sched+r.parts.reduce((a,b)=>a+b,0));
+  $('sumStay').textContent=peso2(r.stay);$('sumStay').classList.toggle('neg',r.stay<0);$('sumBills').textContent=peso(r.sub);$('sumLoan').textContent=peso(r.loan);$('sumSave').textContent=peso(r.sched+r.parts.reduce((a,b)=>a+b,0));
   $('bdInline').innerHTML=breakdown(r);$('bdLines').innerHTML=breakdown(r);
   setStatus($('resStatus'),r,true);
   billRows();$('billsSum').textContent=peso2(r.sub);try{renderPlanDebts(r)}catch(e){console.error(e)}
@@ -2918,6 +2970,13 @@ function trMark(l,up){const tr=trFor(l.n);if(!tr)return false;tr.payments=tr.pay
   if(up){const q=T.list(tr).find(x=>!T.paid(tr,x.key));if(!q)return true;tr.payments[q.key]=[...T.ents(tr,q.key),{date:iso(new Date()),amount:num(l.a),paidTo:tr.name,ref:'',method:tr.method||'',notes:'Marked in Debts',auto:true}];tr.paid[q.key]=true}
   else{const q=T.list(tr).filter(x=>T.paid(tr,x.key)&&!T.ents(tr,x.key).some(e=>e.src)).pop();if(!q){toast('That payment came from the Payday checklist. Untick it there.');return true}delete tr.payments[q.key];delete tr.paid[q.key]}
   persist(TKEY,ts);return true}
+/* ---- nudges: backup reminder dot + one-time gesture tip on phones ---- */
+function bkBadge(){const lb=store('dc_bud_lastbk',null),old=!lb||(Date.now()-new Date(lb))/864e5>=14;document.body.classList.toggle('needbk',!!(hasData()&&old))}
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)');
+function gestureTip(pgName){document.querySelectorAll('.gtip').forEach(x=>x.remove());if(!TOUCH.matches||store('dc_bud_tip',false)||!['wallet','bills'].includes(pgName))return;
+  const row=document.querySelector(`.pg[data-pg=${pgName}] `+SWIPE_SEL.split(',').map(x=>x.trim()).join(`,.pg[data-pg=${pgName}] `));if(!row)return;
+  const tip=document.createElement('div');tip.className='gtip';tip.innerHTML='<span>👆 <b>Swipe left</b> on a row to delete · <b>Hold and drag</b> to reorder</span><button type="button" aria-label="Got it">Got it</button>';
+  row.parentNode.parentNode.insertBefore(tip,row.parentNode);tip.querySelector('button').addEventListener('click',()=>{persist('dc_bud_tip',true);tip.remove()})}
 /* ========== SETTINGS ========== */
 function syncChartChips(){const v=chartStyle();document.querySelectorAll('[data-cs]').forEach(b=>b.classList.toggle('on',b.dataset.cs===v));const sn=$('setSnd');if(sn)sn.setAttribute('aria-checked',soundOn())}
 document.addEventListener('click',e=>{if(!e.target.closest('#setSnd'))return;try{localStorage.setItem('dc_bud_snd',soundOn()?'off':'on')}catch(_){}syncChartChips();if(soundOn())glassTing(.3)});
@@ -2947,7 +3006,7 @@ $('bdFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.val
 $('bdReset').addEventListener('click',()=>{ask('Erase all data?','Plan, debts, goals, accounts, payday log and payment trackers will all be cleared. Export a backup first if you want to keep them.','Erase').then(ok=>{if(!ok)return;s=blank();ts={version:1,currency:ts.currency||'PHP',trackers:[]};afterImport();toast('All data erased')})});
 
 /* ========== RENDER ========== */
-function render(){setTimeout(()=>addPasteBtns(),0);try{renderPaySet()}catch(_){}try{trackSync()}catch(e){console.error(e)}const p=(document.querySelector('.pg.on')||{dataset:{}}).dataset.pg;
+function render(){setTimeout(()=>addPasteBtns(),0);try{bkBadge()}catch(_){}try{renderPaySet()}catch(_){}try{trackSync()}catch(e){console.error(e)}const p=(document.querySelector('.pg.on')||{dataset:{}}).dataset.pg;
   if(p==='home')renderHome();else if(p==='payday'){fillInputs();renderPlan();renderLog();renderCheck()}else if(p==='wallet')renderWallet();else if(p==='bills')renderBills();else if(p==='settings'){setEye();renderSettings()}else setEye()}
 settleAll();try{trackSync()}catch(_){}applyProfile();renderPaySet();dkMount();fillInputs();splitRows();planTab('pay');pyPane('check');
 setTimeout(()=>fxUpdate(),1500);
