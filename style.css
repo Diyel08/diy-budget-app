@@ -1435,3 +1435,23 @@ kbd{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3p
 }
 @media(max-width:899px){html,body{overflow-x:clip!important}body{overflow-y:visible!important}html{overflow-y:visible!important}}
 @media(max-width:899px){.pg>.ph{margin-bottom:8px!important}}
+@media(max-width:899px){
+  .pg>.ph,.pg>.stk,.pg[data-pg=home] .hd{background:color-mix(in srgb,var(--bg) 94%,transparent)!important}
+  .pg>.ph h1,.pg>.stk h1,.pg[data-pg=home] .hd h1,.pg>.ph p,.pg>.stk .ph p,.pg[data-pg=home] .hd small{transition:none!important}
+  /* Settings: size choices get their own line on phones */
+  #setSize{flex-wrap:wrap}
+  #setSize>span{flex:1 1 calc(100% - 60px)}
+  #setSize .chips{flex:1 1 100%;margin:8px 0 0 52px;justify-content:flex-start}
+}
+@media(max-width:899px){.pg>.ph,.pg>.stk,.pg[data-pg=home] .hd{transition:none!important}}
+@media(max-width:899px){html,body{overflow-anchor:none}}
+@media(max-width:1099px){#setSize{display:none!important}}
+/* ===== fixes: one focus ring per field, crisp sticky headers on iPhone ===== */
+/* the box already turns blue when you type in it; no second ring on the input inside */
+.in input:focus-visible,.in textarea:focus-visible,.in select:focus-visible,.srch input:focus-visible,.set-in:focus-visible{outline:none!important}
+@media(max-width:899px){
+  /* Safari draws text blurry/ghosted when a blurred-glass header sits inside a moving page; headers are solid now, pages only fade in */
+  .pg>.ph,.pg>.stk,.pg[data-pg=home] .hd{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}
+  .pg.on{animation-name:pgFade!important}
+}
+@keyframes pgFade{from{opacity:0}to{opacity:1}}
