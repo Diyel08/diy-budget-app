@@ -1,5 +1,5 @@
-/* Budget app logic · version 95. Upload together with index.html, style.css and sw.js. */
-window.APPV=95;
+/* Budget app logic · version 96. Upload together with index.html, style.css and sw.js. */
+window.APPV=96;
 /* appearance: light, dark, or follow the phone (auto) */
 const themePref=()=>{try{return localStorage.getItem('dc_bud_theme')||'auto'}catch(e){return 'auto'}};
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');
@@ -533,13 +533,13 @@ function recBal(a,note,d,amt){d=d||iso(new Date());a.hist=Array.isArray(a.hist)?
   if(note!=='Starting balance'&&last&&last.bal===b&&amt==null)return;
   const e={d,bal:b,note};if(amt!=null)e.amt=r2(amt);a.hist.push(e)}
 function histRows(a,all){const H=(a.hist||[]).map((e,k)=>({...e,k})).sort((x,y)=>String(x.d).localeCompare(String(y.d))||x.k-y.k);
-  H.forEach((e,j)=>{e.ch=e.amt!=null?e.amt:j?r2(e.bal-H[j-1].bal):null});
+  H.forEach((e,j)=>{e.ch=e.amt!=null?e.amt:e.was!=null?r2(e.bal-e.was):j?r2(e.bal-H[j-1].bal):null});
   /* the starting balance is only the point changes are measured from; it is not shown as history */
   const R=H.reverse().filter(e=>e.note!=='Starting balance'),show=all?R:R.slice(0,8);
   if(!R.length)return '<p class="none">No changes yet. Deposits, withdrawals and balance updates will show here.</p>';
   const sgn=v=>v>0?'+'+money(a,v):v<0?'−'+money(a,-v):money(a,0);
   const openK=ed&&ed.type==='acct'?ed.hedit:null;
-  return show.map(e=>`<div class="it ent hrow${openK===e.k?' open':''}" data-hrow="${e.k}"><span><b>${fmtDay(e.d)}</b><small>${escapeHTML(e.note||'')}</small>${e.why&&openK!==e.k?`<small class="why">For: ${escapeHTML(e.why)}</small>`:openK!==e.k?'<small class="why add">+ Add what it was for</small>':''}${openK===e.k?`<input class="hwhy" data-hwhy="${e.k}" value="${escapeHTML(e.why||'')}" placeholder="e.g. Groceries, rent, sent to Maya" autocomplete="off" enterkeyhint="done">`:''}</span><span class="val">${money(a,e.bal)}${e.ch!=null&&e.ch!==0?`<small class="${e.ch>0?'up':'dn'}">${sgn(e.ch)}</small>`:''}</span><button type="button" class="x" data-hx="${e.k}" aria-label="Remove history line">${ICONS.x}</button></div>`).join('')
+  return show.map(e=>`<div class="it ent hrow${openK===e.k?' open':''}" data-hrow="${e.k}"><span><b>${fmtDay(e.d)}</b><small>${escapeHTML(e.note||'')}${e.was!=null&&e.note==='Updated'?' · was '+money(a,e.was):''}</small>${e.why&&openK!==e.k?`<small class="why">For: ${escapeHTML(e.why)}</small>`:openK!==e.k?'<small class="why add">+ Add what it was for</small>':''}${openK===e.k?`<input class="hwhy" data-hwhy="${e.k}" value="${escapeHTML(e.why||'')}" placeholder="e.g. Groceries, rent, sent to Maya" autocomplete="off" enterkeyhint="done">`:''}</span><span class="val">${money(a,e.bal)}${e.ch!=null&&e.ch!==0?`<small class="${e.ch>0?'up':'dn'}">${sgn(e.ch)}</small>`:''}</span><button type="button" class="x" data-hx="${e.k}" aria-label="Remove history line">${ICONS.x}</button></div>`).join('')
     +(!all&&R.length>8?`<button class="it add" type="button" id="aHistAll">Show all ${R.length}</button>`:'')}
 function editAcct(i,isNew,histAll){
   const same=ed&&ed.type==='acct'&&ed.i===i;ed={type:'acct',i,isNew,msub:same?ed.msub||0:0,mvd:same?ed.mvd:''};const a=s.bank[i],sy=a.cur==='USD'?'$':'₱',subs=hasSubs(a);if(subs&&ed.msub>=a.subs.length)ed.msub=0;
@@ -570,7 +570,18 @@ function editAcct(i,isNew,histAll){
 }
 function reAcct(all){const sh=$('editSheet').querySelector('.sh'),y=sh.scrollTop;editAcct(ed.i,ed.isNew,all);sh.scrollTop=y}
 /* a typed balance is saved to history when you leave the box */
-$('editBody').addEventListener('change',e=>{if(!ed||ed.type!=='acct')return;const el=e.target;if(el.dataset.eaF==='bal'||el.dataset.subB!==undefined){recBal(s.bank[ed.i],'Updated');save();const hb=$('aHist');if(hb)hb.innerHTML=histRows(s.bank[ed.i])}});
+/* remember the account as it was before a balance box is touched, so a typed or cleared amount can be undone */
+$('editBody').addEventListener('focusin',e=>{if(!ed||ed.type!=='acct')return;const el=e.target;if(el.dataset.eaF==='bal'||el.dataset.subB!==undefined){const a=s.bank[ed.i];ed.snap={i:ed.i,bal:a.bal,subs:JSON.parse(JSON.stringify(a.subs||null)),hist:JSON.parse(JSON.stringify(a.hist||[])),balAt:s.balAt}}});
+function balRestore(sn){const a=s.bank[sn.i];if(!a)return;a.bal=sn.bal;if(sn.subs)a.subs=sn.subs;a.hist=sn.hist;s.balAt=sn.balAt;save();if(ed&&ed.type==='acct'&&ed.i===sn.i)reAcct();else render();if(ed&&ed.type==='acct')try{render()}catch(_){}}
+$('editBody').addEventListener('change',e=>{if(!ed||ed.type!=='acct')return;const el=e.target,isSub=el.dataset.subB!==undefined;if(!(el.dataset.eaF==='bal'||isSub))return;
+  const a=s.bank[ed.i],sn=ed.snap&&ed.snap.i===ed.i?ed.snap:null;ed.snap=null;
+  const prev=sn?(isSub?((sn.subs||[])[+el.dataset.subB]||{}).bal:sn.bal):null,lbl=isSub?(a.subs[+el.dataset.subB]||{}).n||'Sub-account':a.n;
+  /* an emptied box is not a zero: put the old amount back. Type 0 to really clear it */
+  if(el.value.trim()===''&&sn&&num(prev)){balRestore(sn);toast('Kept '+money(a,prev)+' for '+lbl+'. Type 0 to clear it.');return}
+  if(sn&&r2(num(prev))===r2(num(el.value)))return;
+  recBal(a,'Updated');const L=a.hist[a.hist.length-1];if(L&&L.note==='Updated'&&sn&&L.was==null)L.was=r2(sn.hist.length?sn.hist[sn.hist.length-1].bal:acctBal({...a,bal:sn.bal,subs:sn.subs}));
+  save();const hb=$('aHist');if(hb)hb.innerHTML=histRows(a);
+  if(sn)toast(lbl+': '+money(a,num(prev))+' → '+money(a,num(el.value)),{label:'Undo',fn:()=>{balRestore(sn);toast('Back to '+money(a,num(prev)))}})});
 $('editBody').addEventListener('input',e=>{const el=e.target;if(!ed)return;
   if(el.dataset.edF){const f=el.dataset.edF;s.loans[ed.i][f]=f==='n'?el.value:num(el.value);{const tr=f!=='n'&&trFor(s.loans[ed.i].n);if(tr){if(f==='a')tr.amount=num(el.value);if(f==='total')tr.periods=num(el.value)||null;persist(TKEY,ts)}}updDebtSheet();changed();return}
   if(el.dataset.hwhy!==undefined){const a=s.bank[ed.i],e2=a.hist&&a.hist[+el.dataset.hwhy];if(e2){e2.why=el.value.trim();save()}return}
