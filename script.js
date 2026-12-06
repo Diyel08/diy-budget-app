@@ -1,5 +1,5 @@
-/* Budget app logic · version 96. Upload together with index.html, style.css and sw.js. */
-window.APPV=96;
+/* Budget app logic · version 98. Upload together with index.html, style.css and sw.js. */
+window.APPV=98;
 /* appearance: light, dark, or follow the phone (auto) */
 const themePref=()=>{try{return localStorage.getItem('dc_bud_theme')||'auto'}catch(e){return 'auto'}};
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');
@@ -95,10 +95,14 @@ new MutationObserver(()=>addPasteBtns()).observe(document.body,{childList:true,s
 document.addEventListener('click',()=>setTimeout(()=>addPasteBtns(),0));
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.pst'))e.preventDefault()},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.pst');if(!b||b.id==='fxRefresh')return;e.preventDefault();e.stopPropagation();const inp=b.parentElement.querySelector('input');
-  if(inp.value.trim()!==''){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));syncPst(inp);return}
+  if(inp.value.trim()!==''){const isBal=ed&&ed.type==='acct'&&(inp.dataset.eaF==='bal'||inp.dataset.subB!==undefined);if(isBal){const a=s.bank[ed.i];ed.snap={i:ed.i,bal:a.bal,subs:JSON.parse(JSON.stringify(a.subs||null)),hist:JSON.parse(JSON.stringify(a.hist||[])),balAt:s.balAt}}
+    /* × only empties the box so you can type a new amount; leaving it empty puts the old amount back */
+    inp.dataset.was=inp.value;inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));syncPst(inp);inp.focus();return}
   const put=t=>{const c=cleanAmt(t);if(!c||!isFinite(parseFloat(c))){toast('No amount found in what you copied');return}inp.value=c;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));syncPst(inp);toast('Pasted '+c)};
   if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(put).catch(()=>toast('Allow paste, or long-press the box and tap Paste'));
   else toast('Long-press the box and tap Paste')},true);
+document.addEventListener('focusout',e=>{const el=e.target;if(!el.matches||!el.matches('input[inputmode=decimal]')||el.dataset.was==null)return;const w=el.dataset.was;delete el.dataset.was;
+  if(el.value.trim()!=='')return;el.value=w;el.dispatchEvent(new Event('input',{bubbles:true}));syncPst(el);if(ed&&ed.snap)ed.snap=null;toast('Kept '+w+'. Type 0 to clear it.')},true);
 document.addEventListener('input',e=>{const el=e.target;if(el.matches&&el.matches('input[inputmode=decimal]')){const c=cleanAmt(el.value);if(c!==el.value)el.value=c;syncPst(el)}},true);
 const peso=(n,dec)=>'₱'+(Number(n)||0).toLocaleString('en-PH',{minimumFractionDigits:dec?2:0,maximumFractionDigits:2});
 const peso2=n=>peso(n,true);
@@ -539,7 +543,7 @@ function histRows(a,all){const H=(a.hist||[]).map((e,k)=>({...e,k})).sort((x,y)=
   if(!R.length)return '<p class="none">No changes yet. Deposits, withdrawals and balance updates will show here.</p>';
   const sgn=v=>v>0?'+'+money(a,v):v<0?'−'+money(a,-v):money(a,0);
   const openK=ed&&ed.type==='acct'?ed.hedit:null;
-  return show.map(e=>`<div class="it ent hrow${openK===e.k?' open':''}" data-hrow="${e.k}"><span><b>${fmtDay(e.d)}</b><small>${escapeHTML(e.note||'')}${e.was!=null&&e.note==='Updated'?' · was '+money(a,e.was):''}</small>${e.why&&openK!==e.k?`<small class="why">For: ${escapeHTML(e.why)}</small>`:openK!==e.k?'<small class="why add">+ Add what it was for</small>':''}${openK===e.k?`<input class="hwhy" data-hwhy="${e.k}" value="${escapeHTML(e.why||'')}" placeholder="e.g. Groceries, rent, sent to Maya" autocomplete="off" enterkeyhint="done">`:''}</span><span class="val">${money(a,e.bal)}${e.ch!=null&&e.ch!==0?`<small class="${e.ch>0?'up':'dn'}">${sgn(e.ch)}</small>`:''}</span><button type="button" class="x" data-hx="${e.k}" aria-label="Remove history line">${ICONS.x}</button></div>`).join('')
+  return show.map(e=>`<div class="it ent hrow${openK===e.k?' open':''}" data-hrow="${e.k}"><span><b>${fmtDay(e.d)}</b><small>${escapeHTML(e.note||'')}${e.was!=null&&e.note==='Updated'?' · was '+money(a,e.was):''}</small>${e.was!=null&&e.note==='Updated'&&e.k===a.hist.length-1&&(e.wasB!=null||e.wasS)?`<button type="button" class="hrest" data-hrest="${e.k}">Restore ${money(a,e.was)}</button>`:''}${e.why&&openK!==e.k?`<small class="why">For: ${escapeHTML(e.why)}</small>`:openK!==e.k?'<small class="why add">+ Add what it was for</small>':''}${openK===e.k?`<input class="hwhy" data-hwhy="${e.k}" value="${escapeHTML(e.why||'')}" placeholder="e.g. Groceries, rent, sent to Maya" autocomplete="off" enterkeyhint="done">`:''}</span><span class="val">${money(a,e.bal)}${e.ch!=null&&e.ch!==0?`<small class="${e.ch>0?'up':'dn'}">${sgn(e.ch)}</small>`:''}</span><button type="button" class="x" data-hx="${e.k}" aria-label="Remove history line">${ICONS.x}</button></div>`).join('')
     +(!all&&R.length>8?`<button class="it add" type="button" id="aHistAll">Show all ${R.length}</button>`:'')}
 function editAcct(i,isNew,histAll){
   const same=ed&&ed.type==='acct'&&ed.i===i;ed={type:'acct',i,isNew,msub:same?ed.msub||0:0,mvd:same?ed.mvd:''};const a=s.bank[i],sy=a.cur==='USD'?'$':'₱',subs=hasSubs(a);if(subs&&ed.msub>=a.subs.length)ed.msub=0;
@@ -571,7 +575,7 @@ function editAcct(i,isNew,histAll){
 function reAcct(all){const sh=$('editSheet').querySelector('.sh'),y=sh.scrollTop;editAcct(ed.i,ed.isNew,all);sh.scrollTop=y}
 /* a typed balance is saved to history when you leave the box */
 /* remember the account as it was before a balance box is touched, so a typed or cleared amount can be undone */
-$('editBody').addEventListener('focusin',e=>{if(!ed||ed.type!=='acct')return;const el=e.target;if(el.dataset.eaF==='bal'||el.dataset.subB!==undefined){const a=s.bank[ed.i];ed.snap={i:ed.i,bal:a.bal,subs:JSON.parse(JSON.stringify(a.subs||null)),hist:JSON.parse(JSON.stringify(a.hist||[])),balAt:s.balAt}}});
+$('editBody').addEventListener('focusin',e=>{if(!ed||ed.type!=='acct')return;const el=e.target;if((el.dataset.eaF==='bal'||el.dataset.subB!==undefined)&&el.dataset.was==null){const a=s.bank[ed.i];ed.snap={i:ed.i,bal:a.bal,subs:JSON.parse(JSON.stringify(a.subs||null)),hist:JSON.parse(JSON.stringify(a.hist||[])),balAt:s.balAt}}});
 function balRestore(sn){const a=s.bank[sn.i];if(!a)return;a.bal=sn.bal;if(sn.subs)a.subs=sn.subs;a.hist=sn.hist;s.balAt=sn.balAt;save();if(ed&&ed.type==='acct'&&ed.i===sn.i)reAcct();else render();if(ed&&ed.type==='acct')try{render()}catch(_){}}
 $('editBody').addEventListener('change',e=>{if(!ed||ed.type!=='acct')return;const el=e.target,isSub=el.dataset.subB!==undefined;if(!(el.dataset.eaF==='bal'||isSub))return;
   const a=s.bank[ed.i],sn=ed.snap&&ed.snap.i===ed.i?ed.snap:null;ed.snap=null;
@@ -579,7 +583,7 @@ $('editBody').addEventListener('change',e=>{if(!ed||ed.type!=='acct')return;cons
   /* an emptied box is not a zero: put the old amount back. Type 0 to really clear it */
   if(el.value.trim()===''&&sn&&num(prev)){balRestore(sn);toast('Kept '+money(a,prev)+' for '+lbl+'. Type 0 to clear it.');return}
   if(sn&&r2(num(prev))===r2(num(el.value)))return;
-  recBal(a,'Updated');const L=a.hist[a.hist.length-1];if(L&&L.note==='Updated'&&sn&&L.was==null)L.was=r2(sn.hist.length?sn.hist[sn.hist.length-1].bal:acctBal({...a,bal:sn.bal,subs:sn.subs}));
+  recBal(a,'Updated');const L=a.hist[a.hist.length-1];if(L&&L.note==='Updated'&&sn&&L.was==null){L.wasB=num(sn.bal);if(sn.subs)L.wasS=sn.subs.map(u=>num(u.bal))}if(L&&L.note==='Updated'&&sn&&L.was==null)L.was=r2(sn.hist.length?sn.hist[sn.hist.length-1].bal:acctBal({...a,bal:sn.bal,subs:sn.subs}));
   save();const hb=$('aHist');if(hb)hb.innerHTML=histRows(a);
   if(sn)toast(lbl+': '+money(a,num(prev))+' → '+money(a,num(el.value)),{label:'Undo',fn:()=>{balRestore(sn);toast('Back to '+money(a,num(prev)))}})});
 $('editBody').addEventListener('input',e=>{const el=e.target;if(!ed)return;
@@ -606,6 +610,11 @@ $('editBody').addEventListener('click',e=>{if(!ed)return;const w=e.target.closes
     ed.mvTo=null;changed();reAcct();toast(dep?'Deposited '+money(a,v)+' · now '+money(a,acctBal(a))+' · logged in Payday':to?'Moved '+money(a,v)+' to '+refLabel(to)+' · logged in Payday':'Withdrew '+money(a,v)+' · logged in Payday',mvId?{label:'Undo',fn:()=>{undoMove(mvId);changed();if(ed&&ed.type==='acct')editAcct(ed.i,false);toast('Undone · balance restored')}}:null)}
   else if(e.target.closest('[data-mto]')){const b2=e.target.closest('[data-mto]'),v2=b2.dataset.mto;ed.mvTo=v2?{a:v2,sub:b2.dataset.msu||null}:null;$('aMvTo').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b2))}
   else if(e.target.closest('#aHistAll'))reAcct(true)
+  else if(e.target.closest('[data-hrest]')){const a=s.bank[ed.i],k=+e.target.closest('[data-hrest]').dataset.hrest,L=a.hist[k];if(!L)return;
+    const sn={i:ed.i,bal:a.bal,subs:JSON.parse(JSON.stringify(a.subs||null)),hist:JSON.parse(JSON.stringify(a.hist)),balAt:s.balAt};
+    if(a.subs&&L.wasS&&L.wasS.length===a.subs.length)a.subs.forEach((u,j)=>u.bal=L.wasS[j]);else if(L.wasB!=null&&!a.subs)a.bal=L.wasB;else{toast('Sub-accounts changed since then. Type the amounts again.');return}
+    a.hist.splice(k,1);save();reAcct();try{render()}catch(_){}
+    toast('Restored '+money(a,L.was),{label:'Undo',fn:()=>{balRestore(sn);toast('Back to '+money(a,acctBal(a)))}})}
   else if(e.target.closest('[data-hrow]')&&!e.target.closest('[data-hx]')&&!e.target.closest('.hwhy')){const k=+e.target.closest('[data-hrow]').dataset.hrow;ed.hedit=ed.hedit===k?null:k;const hb=$('aHist');hb.innerHTML=histRows(s.bank[ed.i],true);const inp=hb.querySelector('.hwhy');if(inp)inp.focus()}
   else if(e.target.closest('[data-hx]')){const a=s.bank[ed.i],k=+e.target.closest('[data-hx]').dataset.hx,ln=a.hist[k];
     if(ln&&ln.mv)ask('Undo this?','The balance goes back, and any linked account and payday entry are undone too.','Undo').then(ok=>{if(!ok)return;undoMove(ln.mv);changed();reAcct();toast('Undone')});
