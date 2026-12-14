@@ -1,5 +1,5 @@
-/* Budget app logic · version 98. Upload together with index.html, style.css and sw.js. */
-window.APPV=98;
+/* Budget app logic · version 100. Upload together with index.html, style.css and sw.js. */
+window.APPV=100;
 /* appearance: light, dark, or follow the phone (auto) */
 const themePref=()=>{try{return localStorage.getItem('dc_bud_theme')||'auto'}catch(e){return 'auto'}};
 const darkMQ=matchMedia('(prefers-color-scheme: dark)');
@@ -23,6 +23,7 @@ function toast(msg,act){let t=$('miniToast');if(!t){t=document.createElement('di
   t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),act?6000:2400)}
 const ICONS_D='M94.5,686.9C72.0,683.3 67.8,682.0 60.0,676.9C46.1,667.6 36.7,655.5 28.5,636.3C19.1,614.5 20.0,551.9 29.9,529.2C32.0,524.4 34.5,518.0 35.5,515.0C40.1,500.6 64.7,452.2 78.0,431.5C82.2,424.9 86.9,417.2 88.5,414.5C90.0,411.8 93.8,406.2 96.8,402.2C111.6,382.4 108.8,374.4 86.4,371.9C69.9,370.1 59.2,364.6 46.0,351.1C37.9,342.8 28.7,327.1 25.6,316.0C19.3,293.5 20.1,245.9 27.0,230.2C34.5,213.4 59.6,211.4 74.6,226.4C84.6,236.5 85.4,244.2 78.1,261.4C72.0,275.7 72.4,280.4 81.3,294.3C90.3,308.5 96.2,311.5 114.0,311.4C125.0,311.4 128.7,310.6 144.3,305.0C149.6,303.1 157.5,301.3 164.3,300.5C178.8,298.6 178.9,298.6 189.4,293.8C194.4,291.6 202.5,288.9 207.4,287.9C212.4,286.8 220.3,284.2 225.0,282.0C229.7,279.9 236.9,277.1 241.0,275.9C245.1,274.7 251.7,272.2 255.7,270.4C259.7,268.6 266.9,265.9 271.7,264.4C276.5,262.9 284.0,260.0 288.4,257.8C292.7,255.6 300.1,252.5 304.9,250.8C309.6,249.1 315.5,246.7 318.0,245.5C320.5,244.2 325.9,242.2 330.0,241.0C334.1,239.7 341.8,236.6 347.0,234.0C352.2,231.4 357.6,228.9 359.0,228.5C360.4,228.1 366.7,225.4 373.0,222.4C379.3,219.5 388.6,215.5 393.5,213.7C403.0,210.0 415.9,204.5 430.0,198.0C434.7,195.9 441.9,193.1 446.0,191.9C450.1,190.7 457.3,188.0 462.0,186.0C466.7,183.9 474.1,181.3 478.5,180.1C482.9,178.9 490.4,176.1 495.1,174.0C507.4,168.5 513.1,167.8 540.4,168.2C563.8,168.5 563.8,168.5 581.6,177.4C598.6,185.9 599.8,186.6 608.0,194.9C621.7,208.7 624.2,215.6 624.4,239.0C624.6,265.0 618.3,268.2 602.6,250.0C584.7,229.2 572.3,225.4 549.2,234.0C543.3,236.2 534.3,238.8 529.2,239.9C524.1,241.0 516.0,243.7 511.2,245.8C506.4,248.0 499.1,250.7 495.0,251.9C490.9,253.2 484.4,255.8 480.6,257.7C476.7,259.7 468.6,262.9 462.5,265.0C451.1,268.8 441.4,272.9 425.0,280.7C419.8,283.2 411.7,286.6 407.0,288.2C402.3,289.9 395.6,292.7 392.0,294.5C388.4,296.3 382.4,298.8 378.5,300.0C374.6,301.3 366.8,304.4 361.0,307.0C355.2,309.6 348.7,312.3 346.5,313.0C344.3,313.7 339.5,315.8 335.9,317.6C332.3,319.4 324.8,322.4 319.3,324.4C313.7,326.3 307.0,329.0 304.4,330.3C301.7,331.7 296.1,334.0 292.0,335.4C287.9,336.9 280.6,339.9 275.8,342.1C270.1,344.7 263.5,346.8 256.4,348.1C249.9,349.3 241.9,351.7 236.4,354.1C231.3,356.3 223.2,358.9 218.3,359.9C213.5,361.0 204.8,363.6 199.0,365.8C193.2,368.0 186.7,370.3 184.5,371.0C171.2,375.2 166.1,380.6 156.6,400.5C153.1,407.7 146.9,419.7 142.7,427.1C132.4,445.5 123.4,463.8 120.3,472.3C118.9,476.3 116.1,483.6 114.0,488.5C111.9,493.4 109.2,502.0 108.0,507.5C106.7,513.0 104.0,521.4 101.9,526.1C96.4,538.3 95.7,542.8 96.3,560.9C96.9,582.7 99.7,588.8 113.4,599.0C133.7,613.9 153.0,616.0 176.8,605.8C181.9,603.6 189.1,601.4 192.8,600.9C209.3,598.5 213.0,597.6 221.0,594.1C225.7,592.0 232.2,589.5 235.5,588.6C238.8,587.6 246.2,584.7 252.0,582.1C257.8,579.5 265.6,576.5 269.5,575.5C273.4,574.5 279.9,572.1 284.0,570.3C288.1,568.4 295.3,565.5 300.0,563.8C304.7,562.1 311.4,559.3 315.0,557.5C318.6,555.7 324.7,553.1 328.6,551.7C332.5,550.3 338.8,547.7 342.6,546.0C346.4,544.3 352.8,541.5 356.8,539.9C360.8,538.3 367.1,535.5 370.8,533.6C374.5,531.8 381.3,529.0 386.0,527.5C390.7,526.0 397.1,523.4 400.2,521.9C403.4,520.3 409.3,517.7 413.5,516.0C417.7,514.3 423.8,511.6 427.1,510.0C430.4,508.3 437.4,505.8 442.8,504.4C448.1,502.9 456.6,500.1 461.5,497.9C466.4,495.8 474.7,493.2 479.8,492.1C484.9,491.0 493.2,488.3 498.3,486.2C510.7,480.9 515.6,480.0 532.9,480.0C552.5,480.0 556.4,480.9 575.1,490.1C602.0,503.3 610.2,510.6 620.3,530.5C627.5,544.8 626.1,573.7 618.1,574.8C616.2,575.1 613.7,573.1 605.6,564.8C589.1,547.9 582.6,546.1 553.0,550.3C530.3,553.5 527.6,554.1 518.9,558.0C514.1,560.2 506.5,562.9 501.9,564.0C497.3,565.2 489.7,567.9 485.0,569.9C480.3,572.0 473.4,574.7 469.5,576.0C462.3,578.3 446.2,585.2 428.0,593.8C422.2,596.5 415.0,599.5 412.0,600.5C409.0,601.5 403.4,603.8 399.7,605.7C395.9,607.6 389.6,610.2 385.7,611.7C381.7,613.1 375.4,615.8 371.7,617.7C368.0,619.5 360.7,622.6 355.6,624.4C350.5,626.3 344.4,628.8 342.1,630.0C339.7,631.2 333.3,633.7 327.7,635.6C322.2,637.6 314.7,640.6 311.1,642.5C307.5,644.3 301.5,646.7 297.8,647.8C294.2,649.0 287.0,651.7 281.8,653.9C276.7,656.0 268.7,658.8 264.1,660.0C259.5,661.1 251.9,663.8 247.1,666.0C241.1,668.7 235.0,670.5 226.7,672.0C220.3,673.1 212.4,675.2 209.2,676.6C196.4,682.4 193.1,683.1 175.9,684.0C159.2,684.9 151.7,685.8 138.8,688.5C128.7,690.7 114.9,690.2 94.5,686.9ZM293.7,121.0C270.8,117.0 260.1,111.0 254.7,99.2C251.3,91.9 251.4,52.6 254.7,46.3C260.9,34.9 280.0,26.2 293.7,28.6C319.0,33.2 335.3,39.8 346.1,49.8C362.2,64.7 363.0,73.4 350.6,100.5C343.3,116.5 340.0,119.4 325.2,122.5C315.6,124.5 312.5,124.3 293.7,121.0Z';
 const ICONS={
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
   pie2:'',
   user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><rect x="3.5" y="14" width="17" height="7.5" rx="3.75"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
@@ -484,7 +485,7 @@ function editBill(i,isNew){
     <p class="note" id="whenHint"></p>
     <p class="cap">What kind is it</p><div class="chips" id="bKind"><button type="button" data-bk="0" class="${isSave(b)?'':'on'}">Cost</button><button type="button" data-bk="1" class="${isSave(b)?'on':''}">Savings</button></div>
     <p class="note">Savings = money you move into your own account (CIMB buckets, emergency fund, bills reserve). It shows as Savings, not Bills.</p>
-    <label class="fld" style="margin-top:12px"><span>Starts on (optional)</span><div class="in"><input type="date" data-eb-f="from" value="${escapeHTML(b.from||'')}"></div></label>
+    <label class="fld" style="margin-top:12px"><span>Starts on (optional)</span><div class="in"><input type="date" data-eb-f="from" data-opt value="${escapeHTML(b.from||'')}"><button type="button" class="dclr" aria-label="Clear start date"${b.from?'':' hidden'}>Clear</button></div></label>
     <p class="note">Leave empty if it already applies. Paydays before this date skip it.</p>
     <div class="calc"><span>${pay().t==='semi'?'This cutoff ('+cutName(s.payday)+')':'Each payday'}</span><b id="billNow"></b></div>
     ${!isNew?mvHTML(s.bills.length,i,'[data-eb]','editBill'):''}
@@ -1099,27 +1100,54 @@ function swipeDelete(row){
   if(row.dataset.ea!==undefined){const i=+row.dataset.ea;conf('Delete '+(s.bank[i].n||'this account')+'?','Its balance and history will be removed from your total.',()=>{s.bank.splice(i,1);changed();toast('Account deleted')});return}
   if(row.dataset.tid!==undefined){const t=ts.trackers.find(x=>x.id===row.dataset.tid);if(!t)return;conf('Delete '+t.name+'?','The tracker and all its payments will be removed.',()=>{ts.trackers=ts.trackers.filter(x=>x.id!==t.id);tsave();toast('Tracker deleted')})}
 }
+/* ========== SWIPE RIGHT TO DUPLICATE: drag a bill, debt, goal, account or tracker right ========== */
+const DUP_SEL='[data-eb],[data-ed],[data-eg],[data-ea],[data-tid]';
+const cpName=n=>{n=String(n||'').trim();return n?n+' (copy)':'Copy'};
+function shiftAfter(prefix,i,by){const map={};for(let j=0;j<400;j++)map[j]=j>i?j+by:j;remapIdx(prefix,map)}
+function swipeDup(row){let undo,open,nm;
+  if(row.dataset.eb!==undefined){const i=+row.dataset.eb,o=s.bills[i];if(!o)return;const c=JSON.parse(JSON.stringify(o));c.n=cpName(o.n);nm=o.n;s.bills.splice(i+1,0,c);shiftAfter('b',i,1);
+    undo=()=>{const k=s.bills.indexOf(c);if(k<0)return;s.bills.splice(k,1);shiftAfter('b',k-1,-1);changed()};open=()=>editBill(s.bills.indexOf(c))}
+  else if(row.dataset.ed!==undefined){const i=+row.dataset.ed,o=s.loans[i];if(!o)return;const c=JSON.parse(JSON.stringify(o));c.n=cpName(o.n);c.paid=0;delete c.xp;delete c.cr;nm=o.n;s.loans.splice(i+1,0,c);shiftAfter('l',i,1);
+    undo=()=>{const k=s.loans.indexOf(c);if(k<0)return;s.loans.splice(k,1);shiftAfter('l',k-1,-1);changed()};open=()=>editDebt(s.loans.indexOf(c))}
+  else if(row.dataset.eg!==undefined){const i=+row.dataset.eg,o=s.accts[i];if(!o)return;const c=JSON.parse(JSON.stringify(o));c.n=cpName(o.n);c.b=0;nm=o.n;s.accts.splice(i+1,0,c);
+    undo=()=>{const k=s.accts.indexOf(c);if(k<0)return;s.accts.splice(k,1);splitRows();changed()};open=()=>editGoal(s.accts.indexOf(c))}
+  else if(row.dataset.ea!==undefined){const i=+row.dataset.ea,o=s.bank[i];if(!o)return;
+    /* a copied account starts at zero so your total is not counted twice */
+    const c={n:cpName(o.n),role:o.role||'',cur:o.cur||'PHP',bal:0,hist:[]};if(o.subs)c.subs=o.subs.map(u=>({n:u.n,bal:0}));nm=o.n;s.bank.splice(i+1,0,c);
+    undo=()=>{const k=s.bank.indexOf(c);if(k<0)return;s.bank.splice(k,1);changed()};open=()=>editAcct(s.bank.indexOf(c),false)}
+  else if(row.dataset.tid!==undefined){const o=ts.trackers.find(x=>x.id===row.dataset.tid);if(!o)return;const c=JSON.parse(JSON.stringify(o));c.id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);c.name=cpName(o.name);c.payments={};c.paid={};nm=o.name;
+    ts.trackers.splice(ts.trackers.indexOf(o)+1,0,c);tsave();toast('Copied '+nm+' (no payments)',{label:'Undo',fn:()=>{ts.trackers=ts.trackers.filter(x=>x!==c);tsave();toast('Copy removed')}});return}
+  else return;
+  changed();if(row.dataset.eg!==undefined)try{splitRows()}catch(_){}
+  setTimeout(()=>{try{open()}catch(_){}toast('Copied '+(nm||'item')+'. Rename it here.',{label:'Undo',fn:()=>{try{closeSheet()}catch(_){}undo();toast('Copy removed')}})},60)}
 let sw=null,swOpen=null,swEat=false;
-function swipeReset(){if(!swOpen)return;const {row,wrap}=swOpen;row.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';row.style.transform='';const a=wrap.querySelector('.swp-act');a.style.transition='width .3s cubic-bezier(.2,.8,.2,1)';a.style.width='0px';
+function swWrap(row){let wrap=row.parentNode.classList.contains('swp')?row.parentNode:null;
+  if(!wrap){wrap=document.createElement('div');wrap.className='swp';row.parentNode.insertBefore(wrap,row);wrap.appendChild(row);
+    const a=document.createElement('button');a.type='button';a.className='swp-act';a.setAttribute('aria-label','Delete');a.innerHTML=ICONS.trash||'🗑';wrap.appendChild(a);
+    if(row.matches(DUP_SEL)){const d=document.createElement('button');d.type='button';d.className='swp-dup';d.setAttribute('aria-label','Duplicate');d.innerHTML=ICONS.copy;wrap.appendChild(d)}}
+  return wrap}
+function swipeReset(){if(!swOpen)return;const {row,wrap}=swOpen;row.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';row.style.transform='';
+  wrap.querySelectorAll('.swp-act,.swp-dup').forEach(a=>{a.style.transition='width .3s cubic-bezier(.2,.8,.2,1)';a.style.width='0px'});
   setTimeout(()=>{if(wrap.parentNode){wrap.parentNode.insertBefore(row,wrap);wrap.remove()}row.style.transition='';row.style.transform=''},310);swOpen=null}
+function swUnwrap(s2){const r=s2.row;swOpen=null;if(s2.wrap.parentNode){s2.wrap.parentNode.insertBefore(r,s2.wrap);s2.wrap.remove()}r.style.transform='';return r}
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const row=e.target.closest(SWIPE_SEL);
   if(swOpen&&!e.target.closest('.swp')){swipeReset();swEat=true;return}
-  if(!row||e.target.closest('.swp-act'))return;if(swOpen&&swOpen.row!==row)swipeReset();sw={row,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}},true);
+  if(!row||e.target.closest('.swp-act')||e.target.closest('.swp-dup'))return;if(swOpen&&swOpen.row!==row)swipeReset();sw={row,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}},true);
 document.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id||(dg&&dg.on))return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
-  if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx<-10&&Math.abs(dx)>Math.abs(dy)){sw.on=true;
-      let wrap=sw.row.parentNode.classList.contains('swp')?sw.row.parentNode:null;
-      if(!wrap){wrap=document.createElement('div');wrap.className='swp';sw.row.parentNode.insertBefore(wrap,sw.row);wrap.appendChild(sw.row);const a=document.createElement('button');a.type='button';a.className='swp-act';a.setAttribute('aria-label','Delete');a.innerHTML=ICONS.trash||'🗑';wrap.appendChild(a)}
-      sw.wrap=wrap;sw.w=sw.row.offsetWidth;sw.base=swOpen&&swOpen.row===sw.row?-96:0;swOpen=null}else return}
-  const x=Math.min(0,sw.base+dx),act=sw.wrap.querySelector('.swp-act');sw.dx=x;sw.row.style.transition='none';sw.row.style.transform=`translateX(${x}px)`;
-  act.style.transition='none';act.style.width=Math.max(0,-x-8)+'px';act.classList.toggle('full',-x>sw.w*.55)},{passive:true});
-function swEnd(){if(!sw)return;const s2=sw;sw=null;if(!s2.on)return;swEat=true;const act=s2.wrap.querySelector('.swp-act');
-  if(-s2.dx>s2.w*.55){s2.row.style.transition='transform .2s ease';s2.row.style.transform=`translateX(${-s2.w}px)`;act.style.transition='width .2s ease';act.style.width=(s2.w-8)+'px';swOpen={row:s2.row,wrap:s2.wrap};
-    if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}setTimeout(()=>{const r=s2.row;swOpen=null;if(s2.wrap.parentNode){s2.wrap.parentNode.insertBefore(r,s2.wrap);s2.wrap.remove()}r.style.transform='';swipeDelete(r)},200)}
-  else if(-s2.dx>60){s2.row.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';s2.row.style.transform='translateX(-96px)';act.style.transition='width .3s cubic-bezier(.2,.8,.2,1)';act.style.width='88px';act.classList.remove('full');swOpen={row:s2.row,wrap:s2.wrap}}
-  else{swOpen={row:s2.row,wrap:s2.wrap};swipeReset()}}
+  if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}
+    const open=swOpen&&swOpen.row===sw.row?swOpen.dir:0,canDup=sw.row.matches(DUP_SEL);
+    if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)&&(dx<0||canDup||open<0)){sw.on=true;sw.dir=open||(dx<0?-1:1);
+      sw.wrap=swWrap(sw.row);sw.w=sw.row.offsetWidth;sw.base=open?open*96:0;swOpen=null}else return}
+  let x=sw.base+dx;if(sw.dir<0)x=Math.min(0,x);else x=Math.max(0,x);sw.dx=x;sw.row.style.transition='none';sw.row.style.transform=`translateX(${x}px)`;
+  const act=sw.wrap.querySelector(sw.dir<0?'.swp-act':'.swp-dup');if(!act)return;act.style.transition='none';act.style.width=Math.max(0,Math.abs(x)-8)+'px';act.classList.toggle('full',Math.abs(x)>sw.w*.55)},{passive:true});
+function swEnd(){if(!sw)return;const s2=sw;sw=null;if(!s2.on)return;swEat=Date.now();const dir=s2.dir,act=s2.wrap.querySelector(dir<0?'.swp-act':'.swp-dup'),ax=Math.abs(s2.dx);
+  if(ax>s2.w*.55){s2.row.style.transition='transform .2s ease';s2.row.style.transform=`translateX(${dir*s2.w}px)`;act.style.transition='width .2s ease';act.style.width=(s2.w-8)+'px';swOpen={row:s2.row,wrap:s2.wrap,dir};
+    if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}setTimeout(()=>{const r=swUnwrap(s2);if(dir<0)swipeDelete(r);else swipeDup(r)},200)}
+  else if(ax>60){s2.row.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';s2.row.style.transform=`translateX(${dir*96}px)`;act.style.transition='width .3s cubic-bezier(.2,.8,.2,1)';act.style.width='88px';act.classList.remove('full');swOpen={row:s2.row,wrap:s2.wrap,dir}}
+  else{swOpen={row:s2.row,wrap:s2.wrap,dir};swipeReset()}}
 document.addEventListener('pointerup',swEnd,true);document.addEventListener('pointercancel',swEnd,true);
-document.addEventListener('click',e=>{const a=e.target.closest('.swp-act');if(a){e.preventDefault();e.stopPropagation();const r=a.parentNode.querySelector(SWIPE_SEL);swOpen=null;a.parentNode.parentNode.insertBefore(r,a.parentNode);a.parentNode.remove();r.style.transform='';swipeDelete(r);return}
-  if(swEat){swEat=false;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('.swp-act,.swp-dup');if(a){e.preventDefault();e.stopPropagation();swEat=false;const r=a.parentNode.querySelector(SWIPE_SEL);swOpen=null;a.parentNode.parentNode.insertBefore(r,a.parentNode);a.parentNode.remove();r.style.transform='';if(a.classList.contains('swp-dup'))swipeDup(r);else swipeDelete(r);return}
+  if(swEat){const t=swEat;swEat=false;if(t===true||Date.now()-t<450){e.preventDefault();e.stopPropagation()}}},true);
 
 /* ========== LONG-PRESS TO REARRANGE: hold a row, then drag it up or down ========== */
 function remapIdx(prefix,map){s.log.forEach(p=>p.items.forEach(x=>{if(x.key&&x.key[0]===prefix&&/^\w\d+$/.test(x.key)){const o=+x.key.slice(1);if(map[o]!=null)x.key=prefix+map[o]}
@@ -1167,16 +1195,17 @@ function rowName(row){const b=row.querySelector('b');return b?b.textContent.trim
 /* one click from the hover tools still asks first for the items that the swipe deletes without asking */
 function deskDelete(row){if(row.dataset.eb!==undefined||row.dataset.cx!==undefined||row.dataset.li!==undefined){ask('Delete '+rowName(row)+'?','You can add it again any time.','Delete').then(ok=>{if(ok)swipeDelete(row)})}else swipeDelete(row)}
 let rt=null,rtRow=null;
-function rtEl(){if(rt)return rt;rt=document.createElement('div');rt.id='rowTools';rt.innerHTML=`<button type="button" class="rt-grip" title="Drag to reorder" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button><button type="button" class="rt-del" title="Delete" aria-label="Delete">${ICONS.trash}</button>`;
+function rtEl(){if(rt)return rt;rt=document.createElement('div');rt.id='rowTools';rt.innerHTML=`<button type="button" class="rt-grip" title="Drag to reorder" aria-label="Drag to reorder"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button><button type="button" class="rt-dup" title="Duplicate" aria-label="Duplicate">${ICONS.copy}</button><button type="button" class="rt-del" title="Delete" aria-label="Delete">${ICONS.trash}</button>`;
   document.body.appendChild(rt);
   rt.addEventListener('mouseleave',e=>{if(!rtRow||!rtRow.contains(e.relatedTarget))rtHide()});
+  rt.querySelector('.rt-dup').addEventListener('click',e=>{e.stopPropagation();const r=rtRow;rtHide();if(r)swipeDup(r)});
   rt.querySelector('.rt-del').addEventListener('click',e=>{e.stopPropagation();const r=rtRow;rtHide();if(r)deskDelete(r)});
   rt.querySelector('.rt-grip').addEventListener('pointerdown',e=>{if(!rtRow||e.button!==0)return;e.preventDefault();mDragStart(rtRow,e)});
   return rt}
 function rtShow(row){if(!FINE.matches||dg||document.body.classList.contains('dragging'))return;const el=rtEl(),r=row.getBoundingClientRect(),info=rowInfo(row);
-  const ng=!info||info.rows.length<2;el.classList.toggle('nogrip',ng);rtRow=row;row.classList.add('rt-on');row.classList.toggle('rt-1',ng);
+  const ng=!info||info.rows.length<2;el.classList.toggle('nogrip',ng);el.classList.toggle('nodup',!row.matches(DUP_SEL));row.classList.toggle('rt-nd',!row.matches(DUP_SEL));rtRow=row;row.classList.add('rt-on');row.classList.toggle('rt-1',ng);
   el.style.top=(r.top+r.height/2)+'px';el.style.left=(r.right-8)+'px';el.classList.add('on')}
-function rtHide(){if(rtRow)rtRow.classList.remove('rt-on','rt-1');rtRow=null;if(rt)rt.classList.remove('on')}
+function rtHide(){if(rtRow)rtRow.classList.remove('rt-on','rt-1','rt-nd');rtRow=null;if(rt)rt.classList.remove('on')}
 document.addEventListener('mouseover',e=>{if(!FINE.matches)return;const row=e.target.closest&&e.target.closest(SWIPE_SEL);if(row&&row!==rtRow){rtHide();rtShow(row)}});
 document.addEventListener('mouseout',e=>{if(!rtRow)return;const to=e.relatedTarget;if(to&&(rtRow.contains(to)||(rt&&rt.contains(to))))return;if(e.target.closest&&e.target.closest(SWIPE_SEL)===rtRow)rtHide()});
 addEventListener('scroll',rtHide,true);addEventListener('resize',rtHide);
@@ -1194,11 +1223,11 @@ document.addEventListener('pointerup',()=>{if(dg&&dg.mouse)dgEnd()});
 let cm=null;
 function cmHide(){if(cm){cm.remove();cm=null}}
 document.addEventListener('contextmenu',e=>{if(!FINE.matches)return;const row=e.target.closest(SWIPE_SEL);if(!row)return;e.preventDefault();cmHide();rtHide();
-  const info=rowInfo(row),opts=[['edit','Open']];if(info&&info.rows.length>1){if(info.i>0)opts.push(['up','Move up']);if(info.i<info.rows.length-1)opts.push(['down','Move down'])}opts.push(['del','Delete']);
+  const info=rowInfo(row),opts=[['edit','Open']];if(info&&info.rows.length>1){if(info.i>0)opts.push(['up','Move up']);if(info.i<info.rows.length-1)opts.push(['down','Move down'])}if(row.matches(DUP_SEL))opts.push(['dup','Duplicate']);opts.push(['del','Delete']);
   cm=document.createElement('div');cm.id='ctxMenu';cm.setAttribute('role','menu');cm.innerHTML=opts.map(([k,l])=>`<button type="button" role="menuitem" data-cm="${k}" class="${k==='del'?'bad':''}">${l}</button>`).join('');document.body.appendChild(cm);
   const w=cm.offsetWidth,h=cm.offsetHeight;cm.style.left=Math.min(e.clientX,innerWidth-w-8)+'px';cm.style.top=Math.min(e.clientY,innerHeight-h-8)+'px';
   cm.addEventListener('click',ev=>{const b=ev.target.closest('[data-cm]');if(!b)return;const k=b.dataset.cm;cmHide();
-    if(k==='edit')row.click();else if(k==='del')deskDelete(row);else if(info&&rowReorder(info.k,info.i,info.i+(k==='up'?-1:1)))toast('Order saved')});
+    if(k==='edit')row.click();else if(k==='dup')swipeDup(row);else if(k==='del')deskDelete(row);else if(info&&rowReorder(info.k,info.i,info.i+(k==='up'?-1:1)))toast('Order saved')});
   cm.querySelector('button').focus()});
 document.addEventListener('pointerdown',e=>{if(cm&&!e.target.closest('#ctxMenu'))cmHide()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cm){cmHide();return}
@@ -1457,7 +1486,7 @@ function bkBadge(){const lb=store('dc_bud_lastbk',null),old=!lb||(Date.now()-new
 const TOUCH=matchMedia('(hover:none) and (pointer:coarse)');
 function gestureTip(pgName){document.querySelectorAll('.gtip').forEach(x=>x.remove());if(!TOUCH.matches||store('dc_bud_tip',false)||!['wallet','bills'].includes(pgName))return;
   const row=document.querySelector(`.pg[data-pg=${pgName}] `+SWIPE_SEL.split(',').map(x=>x.trim()).join(`,.pg[data-pg=${pgName}] `));if(!row)return;
-  const tip=document.createElement('div');tip.className='gtip';tip.innerHTML='<span>👆 <b>Swipe left</b> on a row to delete · <b>Hold and drag</b> to reorder</span><button type="button" aria-label="Got it">Got it</button>';
+  const tip=document.createElement('div');tip.className='gtip';tip.innerHTML='<span>👆 <b>Swipe left</b> to delete · <b>Swipe right</b> to duplicate · <b>Hold and drag</b> to reorder</span><button type="button" aria-label="Got it">Got it</button>';
   row.parentNode.parentNode.insertBefore(tip,row.parentNode);tip.querySelector('button').addEventListener('click',()=>{persist('dc_bud_tip',true);tip.remove()})}
 document.addEventListener('click',e=>{const k=e.target.closest('[data-bk]');if(!k||!ed||ed.type!=='bill')return;s.bills[ed.i].sv=k.dataset.bk==='1';$('bKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===k));changed();toast(k.dataset.bk==='1'?'Counts as Savings':'Counts as a cost')});
 /* reorder without gestures: Move up / Move down inside every editor */
@@ -1626,3 +1655,8 @@ show('home');
   addEventListener('keydown',e=>{if(!booted&&(e.key==='Enter'||e.key==='Escape'||e.key===' ')){e.preventDefault();finish()}});
   run();
 })();
+
+/* optional dates: iPhone's date picker has no way to empty the box, so give it a Clear button */
+document.addEventListener('click',e=>{const b=e.target.closest('.dclr');if(!b)return;e.preventDefault();const inp=b.parentElement.querySelector('input[type=date]');if(!inp)return;
+  inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));b.hidden=true;toast('Start date cleared')});
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target;if(el.matches&&el.matches('input[type=date][data-opt]')){const b=el.parentElement.querySelector('.dclr');if(b)b.hidden=!el.value}},true));
